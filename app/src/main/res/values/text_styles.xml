@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Judul: DM Sans, putih -->
+    <style name="TextAppearance.Libra.Display" parent="">
+        <item name="android:textSize">28sp</item>
+        <item name="android:fontFamily">@font/dm_sans_bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">@color/libra_white</item>
+    </style>
+
+    <style name="TextAppearance.Libra.H1" parent="">
+        <item name="android:textSize">26sp</item>
+        <item name="android:fontFamily">@font/dm_sans_bold</item>
+        <item name="android:textColor">@color/libra_white</item>
+    </style>
+
+    <style name="TextAppearance.Libra.H2" parent="">
+        <item name="android:textSize">22sp</item>
+        <item name="android:fontFamily">@font/dm_sans_bold</item>
+        <item name="android:textColor">@color/libra_white</item>
+    </style>
+
+    <style name="TextAppearance.Libra.Headline" parent="">
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">@font/dm_sans_bold</item>
+        <item name="android:textColor">@color/libra_white</item>
+    </style>
+
+    <style name="TextAppearance.Libra.Section" parent="">
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">@font/dm_sans_semibold</item>
+        <item name="android:textColor">@color/libra_white</item>
+    </style>
+
+    <style name="TextAppearance.Libra.H3" parent="">
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">@font/dm_sans_bold</item>
+        <item name="android:textColor">@color/libra_white</item>
+    </style>
+
+    <style name="TextAppearance.Libra.Title" parent="">
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/dm_sans_semibold</item>
+        <item name="android:textColor">@color/libra_white</item>
+    </style>
+
+    <style name="TextAppearance.Libra.TitleBold" parent="">
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/dm_sans_bold</item>
+        <item name="android:textColor">@color/libra_white</item>
+    </style>
+
+    <!-- Judul buku dan artikel: Lora -->
+    <style name="TextAppearance.Libra.TitleSerif" parent="">
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/lora_bold</item>
+        <item name="android:textColor">@color/libra_white</item>
+    </style>
+
+    <style name="TextAppearance.Libra.HeadlineSerif" parent="">
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">@font/lora_bold</item>
+        <item name="android:textColor">@color/libra_white</item>
+    </style>
+
+    <!-- Teks isi: DM Sans regular -->
+    <style name="TextAppearance.Libra.BodyLarge" parent="">
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/dm_sans_regular</item>
+        <item name="android:textColor">@color/libra_ink</item>
+    </style>
+
+    <style name="TextAppearance.Libra.Body" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/dm_sans_regular</item>
+        <item name="android:textColor">@color/libra_ink</item>
+    </style>
+
+    <style name="TextAppearance.Libra.BodyStrong" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/dm_sans_semibold</item>
+        <item name="android:textColor">@color/libra_white</item>
+    </style>
+
+    <style name="TextAppearance.Libra.BodySmall" parent="">
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">@font/dm_sans_regular</item>
+        <item name="android:textColor">@color/libra_ink</item>
+    </style>
+
+    <!-- Label dan tombol: DM Sans medium/semibold. Warna diatur tombol atau layout. -->
+    <style name="TextAppearance.Libra.Button" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/dm_sans_semibold</item>
+    </style>
+
+    <style name="TextAppearance.Libra.Label" parent="">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">@font/dm_sans_medium</item>
+        <item name="android:textColor">@color/libra_ink</item>
+    </style>
+
+    <style name="TextAppearance.Libra.LabelStrong" parent="">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">@font/dm_sans_semibold</item>
+        <item name="android:textColor">@color/libra_ink</item>
+    </style>
+
+    <style name="TextAppearance.Libra.Caption" parent="">
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">@font/dm_sans_regular</item>
+        <item name="android:textColor">@color/libra_ink_muted</item>
+    </style>
+</resources>

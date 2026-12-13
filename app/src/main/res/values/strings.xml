@@ -1,3 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Libra</string>
+
+    <!-- Navigasi -->
+    <string name="nav_home">Home</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_my_books">My Books</string>
+    <string name="nav_research">Research</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Aksi umum -->
+    <string name="action_retry">Retry</string>
+    <string name="action_see_all">See all</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_apply_filters">Apply filters</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_search">Search</string>
+    <string name="action_filter">Filter</string>
+    <string name="action_refresh">Refresh</string>
+
+    <!-- Status baca -->
+    <string name="status_want_to_read">Want to Read</string>
+    <string name="status_reading">Reading</string>
+    <string name="status_finished">Finished</string>
+
+    <!-- State -->
+    <string name="state_offline_title">You\'re offline</string>
+    <string name="state_offline_body">Showing content saved on this device.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_source_unreachable">Couldn\'t reach %1$s. Check your connection and try again.</string>
+    <string name="error_source_quota">The search service is busy right now. Please try again in a minute.</string>
+    <string name="no_browser">No browser available to open this link.</string>
+
+    <!-- Discover -->
+    <string name="discover_search_hint">Search books, authors, or DOI…</string>
 </resources>

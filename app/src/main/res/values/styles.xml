@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tombol utama: pill putih 48 dp -->
+    <style name="Widget.Libra.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/libra_white</item>
+        <item name="android:textColor">@color/libra_canvas</item>
+        <item name="android:textAppearance">@style/TextAppearance.Libra.Button</item>
+        <item name="cornerRadius">100dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="iconTint">@color/libra_canvas</item>
+    </style>
+
+    <!-- Tombol aksen: pill burgundy 48 dp -->
+    <style name="Widget.Libra.Button.Accent" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/libra_burgundy</item>
+        <item name="android:textColor">@color/libra_white</item>
+        <item name="android:textAppearance">@style/TextAppearance.Libra.Button</item>
+        <item name="cornerRadius">100dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="iconTint">@color/libra_white</item>
+    </style>
+
+    <!-- Pill 36 dp di dalam sentuhan 48 dp: "View catalog", "+ Add Reference" -->
+    <style name="Widget.Libra.Button.Ghost" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/libra_charcoal</item>
+        <item name="android:textColor">@color/libra_white</item>
+        <item name="android:textAppearance">@style/TextAppearance.Libra.LabelStrong</item>
+        <item name="strokeColor">@color/libra_line</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cornerRadius">100dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">6dp</item>
+        <item name="android:insetBottom">6dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="iconTint">@color/libra_white</item>
+    </style>
+
+    <!-- Pill 36 dp di dalam sentuhan 48 dp: "Continue reading", "Save", "+ New Project" -->
+    <style name="Widget.Libra.Button.Compact" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/libra_white</item>
+        <item name="android:textColor">@color/libra_canvas</item>
+        <item name="android:textAppearance">@style/TextAppearance.Libra.LabelStrong</item>
+        <item name="cornerRadius">100dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">6dp</item>
+        <item name="android:insetBottom">6dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="iconTint">@color/libra_canvas</item>
+    </style>
+
+    <style name="Widget.Libra.Button.Compact.Accent">
+        <item name="backgroundTint">@color/libra_burgundy</item>
+        <item name="android:textColor">@color/libra_white</item>
+        <item name="iconTint">@color/libra_white</item>
+    </style>
+
+    <!-- Tombol ikon: ImageButton 48 dp dengan lingkaran 40 dp di dalamnya -->
+    <style name="Widget.Libra.IconButton" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/bg_icon_button</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:foreground">?attr/selectableItemBackgroundBorderless</item>
+        <item name="tint">@color/libra_white</item>
+    </style>
+
+    <!-- Chip topik dan filter: graphite, dipilih menjadi putih -->
+    <style name="Widget.Libra.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:textAppearance">@style/TextAppearance.Libra.Label</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="closeIconVisible">false</item>
+        <item name="chipMinHeight">32dp</item>
+        <item name="chipCornerRadius">100dp</item>
+        <item name="chipStartPadding">14dp</item>
+        <item name="chipEndPadding">14dp</item>
+    </style>
+
+    <style name="Widget.Libra.TextInput" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">@color/libra_charcoal</item>
+        <item name="boxStrokeColor">@color/text_input_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1dp</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="errorTextColor">@color/libra_error</item>
+        <item name="errorTextAppearance">@style/TextAppearance.Libra.Caption</item>
+        <item name="hintTextColor">@color/libra_ink_muted</item>
+        <item name="android:textColorHint">@color/libra_ink_muted</item>
+        <item name="hintAnimationEnabled">false</item>
+    </style>
+
+    <style name="Widget.Libra.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="thumbTint">@color/switch_thumb</item>
+        <item name="trackTint">@color/switch_track</item>
+    </style>
+
+    <!-- Bar navigasi datar: item aktif putih, tanpa pil indikator -->
+    <style name="Widget.Libra.BottomNavigationView" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="itemIconSize">22dp</item>
+        <item name="itemIconTint">@color/nav_item</item>
+        <item name="itemTextAppearance">@style/TextAppearance.Libra.Caption</item>
+        <item name="itemPaddingTop">8dp</item>
+        <item name="itemPaddingBottom">8dp</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Libra.NavIndicator</item>
+    </style>
+
+    <style name="Widget.Libra.NavIndicator" parent="">
+        <item name="android:width">0dp</item>
+        <item name="android:height">0dp</item>
+        <item name="android:color">@android:color/transparent</item>
+    </style>
+</resources>

@@ -1,9 +1,60 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Libra" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mindful Dark: satu-satunya tema aplikasi. -->
+    <style name="Theme.Libra" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/libra_white</item>
+        <item name="colorOnPrimary">@color/libra_canvas</item>
+        <item name="colorPrimaryContainer">@color/libra_burgundy</item>
+        <item name="colorOnPrimaryContainer">@color/libra_white</item>
+        <item name="colorSecondary">@color/libra_rose</item>
+        <item name="colorOnSecondary">@color/libra_canvas</item>
+        <item name="colorSecondaryContainer">@color/libra_wine</item>
+        <item name="colorOnSecondaryContainer">@color/libra_white</item>
+        <item name="colorTertiary">@color/libra_info</item>
+        <item name="colorOnTertiary">@color/libra_canvas</item>
+        <item name="colorSurface">@color/libra_surface</item>
+        <item name="colorOnSurface">@color/libra_ink</item>
+        <item name="colorSurfaceVariant">@color/libra_graphite</item>
+        <item name="colorOnSurfaceVariant">@color/libra_ink_muted</item>
+        <item name="colorSurfaceContainer">@color/libra_charcoal</item>
+        <item name="colorSurfaceContainerHigh">@color/libra_charcoal</item>
+        <item name="colorSurfaceContainerHighest">@color/libra_graphite</item>
+        <item name="android:colorBackground">@color/libra_canvas</item>
+        <item name="colorOnBackground">@color/libra_ink</item>
+        <item name="colorError">@color/libra_error</item>
+        <item name="colorOutline">@color/libra_line</item>
+        <item name="colorOutlineVariant">@color/libra_line</item>
+        <item name="android:fontFamily">@font/dm_sans_regular</item>
+        <item name="fontFamily">@font/dm_sans_regular</item>
+        <item name="android:windowBackground">@color/libra_canvas</item>
+        <item name="android:statusBarColor">@color/libra_canvas</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Libra.BottomSheetDialog</item>
     </style>
 
-    <style name="Theme.Libra" parent="Base.Theme.Libra" />
+    <style name="ThemeOverlay.Libra.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Libra.BottomSheet</item>
+    </style>
+
+    <style name="Widget.Libra.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Libra.Sheet</item>
+    </style>
+
+    <!-- Overlay: ditumpuk di atas bentuk bawaan bottom sheet, jadi tanpa induk. -->
+    <style name="ShapeAppearance.Libra.Sheet" parent="">
+        <item name="cornerFamilyTopLeft">rounded</item>
+        <item name="cornerFamilyTopRight">rounded</item>
+        <item name="cornerSizeTopLeft">24dp</item>
+        <item name="cornerSizeTopRight">24dp</item>
+        <item name="cornerFamilyBottomLeft">rounded</item>
+        <item name="cornerFamilyBottomRight">rounded</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="Theme.Libra.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/libra_canvas</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.Libra</item>
+    </style>
 </resources>

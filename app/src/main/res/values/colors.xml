@@ -1,5 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Latar dan permukaan -->
+    <color name="libra_canvas">#0B0B0D</color>
+    <color name="libra_charcoal">#1C1C20</color>
+    <color name="libra_surface">#18181C</color>
+    <color name="libra_graphite">#222228</color>
+    <color name="libra_line">#28282E</color>
+    <!-- Aksen -->
+    <color name="libra_burgundy">#8A284C</color>
+    <color name="libra_burgundy_pressed">#6E1E3C</color>
+    <color name="libra_wine">#7A2444</color>
+    <color name="libra_rose">#D8336B</color>
+    <color name="libra_rose_text">#E04A7C</color>
+    <color name="libra_blush">#E89EB5</color>
+    <color name="libra_white">#FFFFFF</color>
+    <!-- Teks -->
+    <color name="libra_ink">#E2E2E6</color>
+    <color name="libra_ink_muted">#9E9EA4</color>
+    <color name="libra_nav_off">#7E7E87</color>
+    <color name="libra_slate">#66666E</color>
+    <!-- Semantik -->
+    <color name="libra_success">#4E9A67</color>
+    <color name="libra_warning">#D49145</color>
+    <color name="libra_error">#D95B56</color>
+    <color name="libra_info">#6294B2</color>
 </resources>

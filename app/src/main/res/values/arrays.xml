@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="sort_options">
+        <item>Recently added</item>
+        <item>Title</item>
+        <item>Author</item>
+        <item>Progress</item>
+    </string-array>
+</resources>
