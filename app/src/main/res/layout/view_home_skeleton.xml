@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skeleton Home saat memuat. Frame: D 04 · Home — Loading (tanpa screenshot). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/margin_screen"
+    android:paddingTop="@dimen/space_sm"
+    android:paddingEnd="@dimen/margin_screen">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.Libra.Section"
+        tools:text="Continue Reading" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:layout_marginTop="@dimen/space_md"
+        android:background="@drawable/bg_bento" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:textAppearance="@style/TextAppearance.Libra.Section"
+        tools:text="Research Workspace" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="112dp"
+        android:layout_marginTop="@dimen/space_md"
+        android:background="@drawable/bg_bento" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:textAppearance="@style/TextAppearance.Libra.Section"
+        tools:text="Reading Activity" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="69dp"
+        android:layout_marginTop="@dimen/space_md"
+        android:background="@drawable/bg_bento" />
+</LinearLayout>

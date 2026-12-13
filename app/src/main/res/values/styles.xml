@@ -99,6 +99,8 @@
         <item name="boxCornerRadiusBottomStart">14dp</item>
         <item name="boxCornerRadiusBottomEnd">14dp</item>
         <item name="errorTextColor">@color/libra_error</item>
+        <!-- Desain menampilkan pesan error sebagai teks saja, tanpa ikon. -->
+        <item name="errorIconDrawable">@null</item>
         <item name="errorTextAppearance">@style/TextAppearance.Libra.Caption</item>
         <item name="hintTextColor">@color/libra_ink_muted</item>
         <item name="android:textColorHint">@color/libra_ink_muted</item>

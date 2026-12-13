@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- State loading. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="32dp">
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="center_horizontal"
+        android:indeterminate="true"
+        app:indicatorColor="@color/libra_rose"
+        app:trackColor="@color/libra_graphite"
+        app:trackThickness="4dp" />
+</FrameLayout>

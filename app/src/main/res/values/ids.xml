@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ID state view bersama (UiState): dipakai lewat android:id pada <include> di layout layar. -->
+    <item name="state_content" type="id" />
+    <item name="state_loading" type="id" />
+    <item name="state_empty" type="id" />
+    <item name="state_error" type="id" />
+</resources>

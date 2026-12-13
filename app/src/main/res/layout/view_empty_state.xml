@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- State kosong. Frame: 04-home-empty.png -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <ImageView
+        android:id="@+id/state_empty_illustration"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ill_empty" />
+
+    <TextView
+        android:id="@+id/state_empty_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.Libra.H2"
+        tools:text="Your shelf is waiting" />
+
+    <TextView
+        android:id="@+id/state_empty_body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:maxWidth="300dp"
+        android:textAppearance="@style/TextAppearance.Libra.Body"
+        android:textColor="@color/libra_ink_muted"
+        tools:text="Search Open Library and open-access papers to add your first title." />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/state_empty_cta"
+        style="@style/Widget.Libra.Button.Primary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        tools:text="Discover books" />
+</LinearLayout>

@@ -35,4 +35,6 @@
 
     <!-- Discover -->
     <string name="discover_search_hint">Search books, authors, or DOI…</string>
+    <string name="badge_open_access">Open Access</string>
+    <string name="action_save_reference">Save reference</string>
 </resources>
