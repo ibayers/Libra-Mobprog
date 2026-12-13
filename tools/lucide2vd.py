@@ -16,14 +16,19 @@ arrow-left arrow-right arrow-up-right chevron-right chevron-down bookmark bookma
 share-2 external-link copy ellipsis plus check x pen-line pencil pencil-line file-text folder-open
 bold italic list quote eye eye-off sun shield info log-out wifi-off trash-2 triangle-alert
 circle-check clock mail log-in refresh-cw""".split()
-VECTOR = (
+VECTOR_HEAD = (
     '<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
     '    android:width="24dp"\n    android:height="24dp"\n'
     '    android:viewportWidth="24"\n    android:viewportHeight="24">\n'
+)
+VECTOR_TAIL = "</vector>\n"
+# Satu <path> per elemen SVG: digabung ke satu pathData, perintah "m" relatif pada elemen
+# kedua akan dihitung dari titik akhir elemen pertama (contoh: arrow-right rusak jadi garis).
+PATH = (
     '    <path\n        android:pathData="{}"\n        android:strokeWidth="2"\n'
     '        android:strokeColor="#FF000000"\n        android:strokeLineCap="round"\n'
     '        android:strokeLineJoin="round"\n'
-    '        android:fillColor="@android:color/transparent" />\n</vector>\n'
+    '        android:fillColor="@android:color/transparent" />\n'
 )
 
 
@@ -72,11 +77,14 @@ def selftest():
     assert poly == "M5,12L19,12L12,19L5,12", poly
     square = shape_path("rect", {"x": "4", "y": "2", "width": "16", "height": "20"})
     assert square == "M4,2h16v20h-16Z", square
+    arrow = convert('<svg xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"/>'
+                    '<path d="m12 5 7 7-7 7"/></svg>')
+    assert arrow.count("<path") == 2 and "m12 5 7 7-7 7" in arrow, arrow
 
 
 def convert(svg_text):
     shapes = [shape_path(el.tag.split("}")[-1], el.attrib) for el in ET.fromstring(svg_text)]
-    return VECTOR.format(" ".join(s for s in shapes if s))
+    return VECTOR_HEAD + "".join(PATH.format(s) for s in shapes if s) + VECTOR_TAIL
 
 
 def fetch(name):
