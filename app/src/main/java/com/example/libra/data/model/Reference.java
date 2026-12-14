@@ -36,6 +36,19 @@ public class Reference implements Serializable {
         return String.join(", ", authors);
     }
 
+    /** Tiga nama pertama + "et al." bila lebih: "Vaswani, A., Shazeer, N., Parmar, N., et al." */
+    public String shortAuthors() {
+        int shown = Math.min(3, authors.size());
+        String text = String.join(", ", authors.subList(0, shown));
+        return authors.size() > shown ? text + ", et al." : text;
+    }
+
+    /** "NeurIPS · 2017" — venue atau tahun yang tidak ada dilewati. */
+    public String venueAndYear() {
+        if (publisher.isEmpty()) return year == null ? "" : String.valueOf(year);
+        return year == null ? publisher : publisher + " · " + year;
+    }
+
     /** Kunci dokumen: DOI dulu, lalu ISBN, lalu ID sumber — supaya sumber yang sama tidak dobel. */
     public String key() {
         String id = !doi.isEmpty() ? doi : !isbn13.isEmpty() ? isbn13 : sourceId;

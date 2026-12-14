@@ -67,4 +67,37 @@
     <string name="project_active">Active</string>
     <string name="project_done">Done</string>
     <string name="project_meta">%1$d references · %2$d notes · Updated %3$s</string>
+
+    <!-- Discover -->
+    <string name="discover_view_catalog">View catalog →</string>
+    <string name="discover_tab_books">Books</string>
+    <string name="discover_tab_academic">Academic</string>
+    <string name="discover_heading">Hi! What can I explore for you?</string>
+    <string name="discover_topics_label">Popular topics &amp; filters:</string>
+    <string name="discover_trending">Trending books</string>
+    <plurals name="discover_results">
+        <item quantity="one">%1$d result</item>
+        <item quantity="other">%1$d results</item>
+    </plurals>
+    <plurals name="discover_results_open_access">
+        <item quantity="one">Open access · %1$d result</item>
+        <item quantity="other">Open access · %1$d results</item>
+    </plurals>
+    <string name="discover_empty_title">No results</string>
+    <string name="discover_empty_body">Try a different keyword or clear the filters.</string>
+
+    <!-- Filter dan katalog -->
+    <string name="filter_title">Filter</string>
+    <string name="filter_author">Author</string>
+    <string name="filter_language">Language</string>
+    <string name="filter_any">Any</string>
+    <string name="filter_language_english">English</string>
+    <string name="filter_language_indonesian">Indonesian</string>
+    <string name="filter_year">Year</string>
+    <string name="filter_year_from">From year</string>
+    <string name="filter_year_to">To year</string>
+    <string name="filter_isbn">ISBN</string>
+    <string name="filter_doi">DOI</string>
+    <string name="filter_open_access">Open Access only</string>
+    <string name="catalog_title">Browse catalog</string>
 </resources>

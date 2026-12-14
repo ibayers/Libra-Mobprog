@@ -1,8 +1,148 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sementara: baru judul layar. -->
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Discover: buku dan artikel. Frame: 05-discover-books.png, 05-discover-academic.png -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:text="@string/nav_discover"
-    android:textAppearance="@style/TextAppearance.Libra.H1" />
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ScrollView
+            android:id="@+id/state_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="@dimen/space_lg">
+
+                <!-- Bar atas: katalog + segmented toggle -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/margin_screen"
+                    android:paddingTop="@dimen/space_sm"
+                    android:paddingEnd="@dimen/margin_screen">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_catalog"
+                        style="@style/Widget.Libra.Button.Ghost"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/discover_view_catalog" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <include
+                        android:id="@+id/segmented"
+                        layout="@layout/view_segmented"
+                        android:layout_width="160dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_md" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/text_heading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_screen"
+                    android:layout_marginTop="@dimen/space_xl"
+                    android:layout_marginEnd="@dimen/margin_screen"
+                    android:text="@string/discover_heading"
+                    android:textAppearance="@style/TextAppearance.Libra.Display" />
+
+                <TextView
+                    android:id="@+id/text_topics_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_screen"
+                    android:layout_marginTop="@dimen/space_xl"
+                    android:layout_marginEnd="@dimen/margin_screen"
+                    android:text="@string/discover_topics_label"
+                    android:textSize="12sp"
+                    android:textAppearance="@style/TextAppearance.Libra.Caption" />
+
+                <!-- ChipGroup lebarnya menyesuaikan isinya, jadi baris pil berada di tengah. -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/chip_group_topics"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginStart="@dimen/space_md"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginEnd="@dimen/space_md"
+                        app:chipSpacingHorizontal="8dp"
+                        app:chipSpacingVertical="10dp" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/text_results_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_screen"
+                    android:layout_marginTop="@dimen/space_xl"
+                    android:layout_marginEnd="@dimen/margin_screen"
+                    android:textAllCaps="true"
+                    android:textAppearance="@style/TextAppearance.Libra.Caption"
+                    android:textStyle="bold"
+                    tools:text="Trending books" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recycler_results"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:nestedScrollingEnabled="false"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp" />
+
+                <include
+                    android:id="@+id/state_empty"
+                    layout="@layout/view_empty_state"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </ScrollView>
+
+        <include
+            android:id="@+id/state_loading"
+            layout="@layout/view_loading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <include
+            android:id="@+id/state_error"
+            layout="@layout/view_error_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+    </FrameLayout>
+
+    <!-- Search bar menempel di atas navigasi -->
+    <include
+        android:id="@+id/search_bar"
+        layout="@layout/view_search_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_screen"
+        android:layout_marginEnd="@dimen/margin_screen"
+        android:layout_marginBottom="@dimen/space_md" />
+</LinearLayout>
