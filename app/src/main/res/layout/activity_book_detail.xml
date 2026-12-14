@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Book Detail: toolbar, hero dengan cahaya lembut, detail, dan tombol menempel di bawah. Frame: 06-book-detail.png -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            style="@style/Widget.Libra.IconButton"
+            android:contentDescription="@string/action_back"
+            app:srcCompat="@drawable/ic_arrow_left" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/btn_bookmark"
+            style="@style/Widget.Libra.IconButton"
+            android:contentDescription="@string/action_add_to_shelf"
+            app:srcCompat="@drawable/ic_bookmark" />
+
+        <ImageButton
+            android:id="@+id/btn_share"
+            style="@style/Widget.Libra.IconButton"
+            android:layout_marginStart="8dp"
+            android:contentDescription="@string/action_share"
+            app:srcCompat="@drawable/ic_share_2" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="120dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/margin_screen"
+            android:paddingEnd="@dimen/margin_screen">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="216dp"
+                android:layout_marginTop="8dp">
+
+                <View
+                    android:id="@+id/hero_glow"
+                    android:layout_width="220dp"
+                    android:layout_height="220dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_hero_glow" />
+
+                <FrameLayout
+                    android:id="@+id/cover"
+                    android:layout_width="144dp"
+                    android:layout_height="216dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_cover">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/cover_image"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearance.Libra.Cover" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <TextView
+                            android:id="@+id/cover_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/lora_bold"
+                            android:includeFontPadding="false"
+                            android:maxLines="4"
+                            android:textColor="@color/libra_white"
+                            android:textSize="18sp"
+                            tools:text="Clean Code" />
+
+                        <TextView
+                            android:id="@+id/cover_author"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:ellipsize="end"
+                            android:includeFontPadding="false"
+                            android:maxLines="2"
+                            android:textAppearance="@style/TextAppearance.Libra.Caption"
+                            android:textColor="@color/libra_white"
+                            tools:text="Robert C. Martin" />
+                    </LinearLayout>
+                </FrameLayout>
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/text_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/lora_bold"
+                android:textColor="@color/libra_white"
+                android:textSize="24sp"
+                tools:text="Clean Code" />
+
+            <TextView
+                android:id="@+id/text_author"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textAppearance="@style/TextAppearance.Libra.Body"
+                android:textColor="@color/libra_ink_muted"
+                tools:text="Robert C. Martin" />
+
+            <TextView
+                android:id="@+id/text_meta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textAppearance="@style/TextAppearance.Libra.Caption"
+                tools:text="2008 · Prentice Hall · ISBN 978-0132350884" />
+
+            <LinearLayout
+                android:id="@+id/chip_group_categories"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal" />
+
+            <TextView
+                android:id="@+id/text_section_about"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/detail_about"
+                android:textAppearance="@style/TextAppearance.Libra.Title" />
+
+            <TextView
+                android:id="@+id/text_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textAppearance="@style/TextAppearance.Libra.Body"
+                android:textColor="@color/libra_ink"
+                tools:text="Deskripsi buku." />
+
+            <TextView
+                android:id="@+id/text_source"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/detail_source"
+                android:textAppearance="@style/TextAppearance.Libra.Caption" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/margin_screen"
+        android:paddingEnd="@dimen/margin_screen"
+        android:paddingBottom="@dimen/space_md">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_add_shelf"
+            style="@style/Widget.Libra.Button.Primary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/detail_add_to_shelf" />
+
+        <ImageButton
+            android:id="@+id/btn_open_source"
+            style="@style/Widget.Libra.IconButton"
+            android:layout_marginStart="12dp"
+            android:contentDescription="@string/detail_open_source"
+            app:srcCompat="@drawable/ic_external_link" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_add_research"
+        style="@style/Widget.Libra.Button.Accent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_screen"
+        android:layout_marginTop="@dimen/space_sm"
+        android:layout_marginEnd="@dimen/margin_screen"
+        android:layout_marginBottom="@dimen/space_md"
+        android:text="@string/detail_add_to_research" />
+</LinearLayout>

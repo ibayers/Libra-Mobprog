@@ -250,6 +250,34 @@ public final class DummyData {
 
     // ---------------------------------------------------------------- perubahan data
 
+    /** Entri rak berdasarkan kunci buku, atau null bila belum ada. */
+    public static ShelfEntry findEntry(String bookKey) {
+        for (ShelfEntry e : SHELF) if (e.id.equals(bookKey)) return e;
+        return null;
+    }
+
+    /** Menambah buku ke rak atau mengubah statusnya. */
+    public static ShelfEntry setStatus(Book book, ReadingStatus status) {
+        ShelfEntry entry = findEntry(book.key());
+        if (entry == null) {
+            entry = ShelfEntry.of(book);
+            SHELF.add(0, entry);
+        }
+        entry.status = status;
+        entry.updatedAt = System.currentTimeMillis();
+        entry.finishedAt = status == ReadingStatus.FINISHED ? entry.updatedAt : 0;
+        if (status == ReadingStatus.FINISHED) {
+            logFinished(entry);
+        }
+        return entry;
+    }
+
+    /** Menghapus buku dari rak; true bila memang ada. */
+    public static boolean remove(String bookKey) {
+        ShelfEntry entry = findEntry(bookKey);
+        return entry != null && SHELF.remove(entry);
+    }
+
     /** Menyimpan note: menambah bila baru, memperbarui bila sudah ada. */
     public static Note saveNote(Note note) {
         if (note.id == null || note.id.isEmpty()) {

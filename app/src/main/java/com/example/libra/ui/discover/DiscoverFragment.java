@@ -1,6 +1,7 @@
 package com.example.libra.ui.discover;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -47,6 +48,8 @@ public class DiscoverFragment extends Fragment {
     private final DiscoverAdapter adapter = new DiscoverAdapter(new DiscoverAdapter.Listener() {
         @Override
         public void onBookClick(Book book) {
+            startActivity(new Intent(requireContext(), BookDetailActivity.class)
+                    .putExtra(BookDetailActivity.EXTRA_BOOK, book));
         }
 
         @Override

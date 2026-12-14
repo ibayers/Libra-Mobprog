@@ -68,6 +68,30 @@
     <string name="project_done">Done</string>
     <string name="project_meta">%1$d references · %2$d notes · Updated %3$s</string>
 
+    <!-- Book Detail -->
+    <string name="detail_about">About this book</string>
+    <string name="detail_source">Source: Open Library</string>
+    <string name="detail_add_to_shelf">Add to My Books</string>
+    <string name="detail_update_shelf">Update shelf</string>
+    <string name="detail_add_to_research">Add to Research</string>
+    <string name="detail_open_source">Open source page</string>
+    <string name="detail_description_dummy">This is a preview of the synopsis for %1$s. The real description is loaded from Open Library in the next phase.</string>
+    <string name="action_back">Back</string>
+    <string name="action_share">Share</string>
+    <string name="action_add_to_shelf">Add to shelf</string>
+    <string name="action_add_to_research">Add to research</string>
+
+    <!-- Lembar status -->
+    <string name="status_sheet_title">Add to shelf</string>
+    <string name="status_desc_want">For your shelf — no progress yet</string>
+    <string name="status_currently_reading">Currently Reading</string>
+    <string name="status_desc_reading">Track pages and sessions</string>
+    <string name="status_desc_finished">Move to your finished list</string>
+    <string name="status_confirm">Confirm</string>
+    <string name="status_remove_from_shelf">Remove from shelf</string>
+    <string name="status_removed">Removed from your shelf</string>
+    <string name="status_saved_as">Saved to %1$s</string>
+
     <!-- Discover -->
     <string name="discover_view_catalog">View catalog →</string>
     <string name="discover_tab_books">Books</string>
