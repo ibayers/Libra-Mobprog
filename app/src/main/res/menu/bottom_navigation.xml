@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_house"
+        android:title="@string/nav_home"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/nav_discover"
+        android:icon="@drawable/ic_compass"
+        android:title="@string/nav_discover"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/nav_mybooks"
+        android:icon="@drawable/ic_library"
+        android:title="@string/nav_my_books"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/nav_research"
+        android:icon="@drawable/ic_folder"
+        android:title="@string/nav_research"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/ic_user_round"
+        android:title="@string/nav_profile"
+        app:showAsAction="ifRoom" />
+</menu>

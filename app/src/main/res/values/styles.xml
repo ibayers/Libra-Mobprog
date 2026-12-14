@@ -118,7 +118,8 @@
         <item name="android:minHeight">64dp</item>
         <item name="itemIconSize">22dp</item>
         <item name="itemIconTint">@color/nav_item</item>
-        <item name="itemTextAppearance">@style/TextAppearance.Libra.Caption</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.Libra.NavActive</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.Libra.Nav</item>
         <item name="itemPaddingTop">8dp</item>
         <item name="itemPaddingBottom">8dp</item>
         <item name="itemActiveIndicatorStyle">@style/Widget.Libra.NavIndicator</item>
