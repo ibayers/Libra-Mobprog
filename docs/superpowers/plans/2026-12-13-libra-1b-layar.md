@@ -30,6 +30,16 @@ Aturan kerja, perintah verifikasi, dan acuan desain sama dengan plan 1a: **janga
 
 **Estimasi kasar:** M2 5–6 jam · M3 10–12 jam · M4 12–14 jam · M5 6–8 jam.
 
+**Konvensi dari plan 1a** (fondasi yang sudah ada dan terbukti di emulator)
+
+- Semua Activity mewarisi `com.example.libra.ui.common.LibraActivity`, bukan `AppCompatActivity` (ikon system bar dipaksa terang).
+- Nama style yang ada: `Widget.Libra.Button.Primary`, `.Accent`, `.Ghost`, `.Compact`, `.Compact.Accent`; tombol ikon memakai `Widget.Libra.IconButton` pada `ImageButton` (varian putih 36 dp: `android:background="@drawable/bg_icon_button_36"`, `android:backgroundTint="@color/libra_white"`, tint `libra_canvas`). "Circle", "Compact Primary", dan "Compact Accent" di teks bawah artinya style tersebut.
+- Input form: label berupa `TextView` di atas kotak (`TextAppearance.Libra.Label`, warna `libra_ink_muted`), lalu `TextInputLayout` berstyle `Widget.Libra.TextInput` **tanpa `android:hint`**; error lewat `setError` muncul sebagai teks merah tanpa ikon.
+- `UiState`: pasang ID lewat `<include android:id="@+id/state_content" …>` (juga `state_loading`, `state_empty`, `state_error`). Keempat ID sudah dideklarasikan di `res/values/ids.xml`.
+- Baris daftar (reference, note, aktivitas, katalog) memakai `item_list_row.xml`: aktivitas men-tint `icon_circle` dengan `libra_burgundy`, katalog menyembunyikan `icon_circle`.
+- `cover_image` di semua item adalah `ShapeableImageView` yang sudah terpotong sudutnya.
+- Setelah memindah atau menghapus file resource dari luar Gradle, bila AAPT2 melaporkan resource tidak ditemukan jalankan `./gradlew :app:mergeDebugResources --rerun`.
+
 ## Milestone 2 — Kerangka dan Home
 
 ### Task 2.1: Model, `Callback`, `Categories`, `DummyData`
@@ -152,12 +162,12 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import androidx.activity.OnBackPressedCallback;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.Lifecycle;
 import com.example.libra.R;
+import com.example.libra.ui.common.LibraActivity;
 import com.example.libra.ui.discover.DiscoverFragment;
 import com.example.libra.ui.home.HomeFragment;
 import com.example.libra.ui.mybooks.MyBooksFragment;
@@ -168,7 +178,7 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 /** Host 5 tab. Semua Fragment di-add sekali lalu di-show/hide agar scroll dan state tiap tab dipertahankan. */
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends LibraActivity {
     public static final String EXTRA_TAB = "tab";
     public static final int TAB_HOME = 0, TAB_DISCOVER = 1, TAB_MY_BOOKS = 2, TAB_RESEARCH = 3, TAB_PROFILE = 4;
     private static final String STATE_TAB = "tab", STATE_HISTORY = "history";
@@ -283,7 +293,7 @@ public class MainActivity extends AppCompatActivity {
 - Create: `res/layout/fragment_home.xml`, `view_home_hero.xml`, `view_stat_strip.xml`
 
 - [ ] **Step 1: Layout** — `fragment_home.xml`: `ScrollView` `state_content` berisi `LinearLayout` vertikal (margin horizontal `margin_screen`): baris header `text_brand` (Headline), `btn_notifications` (lingkaran putih 36 dp, `ic_bell`), `btn_avatar` (`TextView` lingkaran `libra_wine`, inisial, Label putih). Lalu `section_continue` (`view_section_header` "Continue Reading" + aksi `action_see_all`; wadah `hero_container`), `section_research` (header + `action_new_project`; `list_projects`; `cta_first_project`), `section_for_you` (header "For You" + `section_action_icon` refresh + `section_action` "Hide"; `recycler_for_you` horizontal; `cta_show_for_you`), `section_activity` (header "Reading Activity"; include `view_stat_strip`). Di luar ScrollView: `banner_offline` (include `view_offline_alert`, GONE), `state_loading` (include `view_home_skeleton`), `state_error`.
-  `view_home_hero.xml` (dari frame): `hero_cover` (FrameLayout 120×180, ID cover standar), `hero_title` (H3, `textAllCaps`), `hero_author` (BodySmall muted), `hero_progress_text` (Label, `libra_ink`), `hero_progress` (`LinearProgressIndicator` 4 dp, track `libra_graphite`, progres `libra_rose`), `hero_continue` (`Widget.Libra.Button.Compact`, latar `libra_burgundy`, teks putih).
+  `view_home_hero.xml` (dari frame): `hero_cover` (FrameLayout 120×180, ID cover standar), `hero_title` (H3, `textAllCaps`), `hero_author` (BodySmall muted), `hero_progress_text` (Label, `libra_ink`), `hero_progress` (`LinearProgressIndicator` 4 dp, track `libra_graphite`, progres `libra_rose`), `hero_continue` (`Widget.Libra.Button.Compact.Accent`).
   `view_stat_strip.xml`: kartu `bg_card` tinggi 69 dp, tiga sel sama lebar dipisah garis 1 dp `libra_line`: `stat_finished`, `stat_streak`, `stat_hours` (Headline putih) dan label Caption muted (`stat_finished_label` dkk., `textAllCaps`).
 - [ ] **Step 2: `HomeViewModel`** — `LiveData<HomeUi>`. `HomeUi` berisi `readingEntry`, `projects`, `forYou`, `finished`, `streak`, `hours`, `pagesLeft`, `timeLeft`, `state` (`LOADING` / `CONTENT` / `ERROR`), `offline`. Data dari `DummyData` lewat callback; `timeLeft = ReadingStats.timeLeftText(Progress.remaining(current, total), ReadingStats.pagesPerMinute(sessions))`. `hideForYou()` dan `refreshForYou()` mengubah `forYou` (di fase ini menggeser urutan daftar).
 - [ ] **Step 3: `HomeFragment`** — tiap section dirender mandiri (SDD §11): tanpa buku READING → `hero_container` menampilkan `view_empty_state` (`ill_empty`, "Your shelf is waiting", CTA "Discover books"); tanpa project → `cta_first_project`; For You GONE bila `recommendations` tersembunyi; `section_activity` GONE bila `streak == 0 && hours == 0 && finished == 0`. Teks progres: `timeLeft` kosong → "26% · 344 pages left", kalau tidak "26% · 4h 15m left". Carousel: `LinearLayoutManager` horizontal + `LinearSnapHelper`, item `item_book_carousel`.
@@ -305,7 +315,7 @@ public class MainActivity extends AppCompatActivity {
 - [ ] **Step 3: `DiscoverViewModel`** — cakupan Activity (`new ViewModelProvider(requireActivity()).get(...)`) karena Home juga mengaturnya (Task 4.6). State: `tab`, `query`, `topic` (`Option` terpilih), `filters`, `results`, `total`, `loading`, `error`. `submit(String query)` mencari (fase ini: `DummyData` dengan `contains`); `setTab`, `setTopic`, `applyFilters` mencari ulang. Layout manager: Books → `GridLayoutManager(2)`, Academic → `LinearLayoutManager`.
 - [ ] **Step 4: Topik** — chip dibuat dari `Categories.BOOK_TOPICS` / `ACADEMIC_TOPICS`. Chip `featured` mendapat latar `libra_wine` dan teks putih (`chip.setChipBackgroundColor(...)`, `setChipTextColor(...)` saat dibuat). Memilih chip biasa menetapkan `topic`; chip `CROSS_TAB` memindah ke tab Academic dengan filter open access.
 - [ ] **Step 5: `FilterSheet`** — `BottomSheetDialogFragment` meniru frame Light `Z7htG` dengan token Dark: judul "Filter" (Headline) + `btn_reset`. Tab Books: `input_author`, `spinner_language` (Any / English → `eng` / Indonesian → `ind`), `spinner_year` (**satu tahun**), `input_isbn`. Tab Academic: `input_author`, `input_year_from`, `input_year_to`, `input_doi`, `switch_open_access`. Tombol `btn_apply` (Primary, "Apply filters"). Hasil lewat `setFragmentResult("filters", bundle)`.
-- [ ] **Step 6: `CatalogSheet`** — `BottomSheetDialogFragment` dengan judul "Browse catalog" dan `RecyclerView` dari `item_catalog_row` berisi `Categories.CATALOG`. Hasil lewat `setFragmentResult("catalog", bundle)` → `DiscoverViewModel.setSubject(...)`.
+- [ ] **Step 6: `CatalogSheet`** — `BottomSheetDialogFragment` dengan judul "Browse catalog" dan `RecyclerView` dari `item_list_row` (lingkaran ikon disembunyikan) berisi `Categories.CATALOG`. Hasil lewat `setFragmentResult("catalog", bundle)` → `DiscoverViewModel.setSubject(...)`.
 - [ ] **Step 7: Perilaku** — search bar: Enter atau `btn_search_submit` → `submit(query)`; `btn_filter` → `FilterSheet`; `btn_catalog` → `CatalogSheet`. Label hasil: "TRENDING BOOKS" (Books) atau "OPEN ACCESS · N RESULTS" (Academic).
 - [ ] **Step 8: Verifikasi** — bandingkan dengan dua screenshot; submit "clean" → hasil dummy; "zzz" → empty state; pilih topik; buka filter dan katalog. Commit: `feat: add discover screen with dummy data`.
 
@@ -317,7 +327,7 @@ public class MainActivity extends AppCompatActivity {
 - Create: `ui/discover/BookDetailActivity.java`, `BookDetailViewModel.java`, `StatusSheet.java`
 - Create: `res/layout/activity_book_detail.xml`, `sheet_status.xml`
 
-- [ ] **Step 1: Layout** — `FrameLayout` root. `ScrollView`: baris toolbar (`btn_back`, `btn_bookmark`, `btn_share` — `Widget.Libra.Button.Circle`); `FrameLayout` hero: `hero_glow` (View 360 dp, `bg_hero_glow`, tengah) + `book_cover` (144×216, ID cover standar); `text_title` (24 sp, `lora_bold`), `text_author` (Body, muted), `text_meta` (Caption), `chip_group_categories` (pill `bg_circle`), `text_section_about` (Title), `text_description` (Body), `text_source` (Caption). Baris bawah menempel: `btn_add_shelf` (Primary, weight 1) + `btn_open_source` (Circle 48 dp); lalu `btn_add_research` (Accent).
+- [ ] **Step 1: Layout** — `FrameLayout` root. `ScrollView`: baris toolbar (`btn_back`, `btn_bookmark`, `btn_share` — `Widget.Libra.IconButton`); `FrameLayout` hero: `hero_glow` (View 360 dp, `bg_hero_glow`, tengah) + `book_cover` (144×216, ID cover standar); `text_title` (24 sp, `lora_bold`), `text_author` (Body, muted), `text_meta` (Caption), `chip_group_categories` (pill `bg_circle`), `text_section_about` (Title), `text_description` (Body), `text_source` (Caption). Baris bawah menempel: `btn_add_shelf` (Primary, weight 1) + `btn_open_source` (Circle 48 dp); lalu `btn_add_research` (Accent).
 - [ ] **Step 2: `sheet_status.xml`** — latar `libra_charcoal`, sudut atas 24 dp: `sheet_title` "Add to shelf" (Headline), `sheet_subtitle` (Caption), `RadioGroup` tiga pilihan (`option_want`, `option_reading`, `option_finished`; masing-masing dua baris: judul Body 600 + keterangan Caption, dalam kotak `bg_tile`, `buttonTint` `libra_rose`), `btn_remove` (teks `libra_error`, GONE), `btn_confirm` (Primary). Hasil lewat `setFragmentResult("status", bundle)`.
 - [ ] **Step 3: Perilaku** — membaca `EXTRA_BOOK`. Share memakai `Intent.ACTION_SEND`. Open Source memakai `Links.open`. Add to My Books dan bookmark membuka `StatusSheet`; Snackbar setelah Confirm (fase ini belum menyimpan).
 - [ ] **Step 4: Verifikasi** — bandingkan dengan dua screenshot. Commit: `feat: add book detail screen`.
@@ -357,8 +367,8 @@ public class MainActivity extends AppCompatActivity {
 - Create: `ui/research/ResearchFragment.java`, `ResearchViewModel.java`
 - Create: `res/layout/fragment_research.xml`, `sheet_activity.xml`
 
-- [ ] **Step 1: Layout** — baris `text_title` (H1 "Research") + `btn_new_project` (Compact Primary, `ic_plus` + "+ New Project"); `text_summary` (Caption muted); `list_projects`; `cta_first_project`; header "Recent Activity" + `action_see_all`; `list_activity`; `state_loading`, `state_error`.
-- [ ] **Step 2: Perilaku** — `ListBinder` untuk kartu project (garis aksen rose dan wine bergantian) dan aktivitas. `text_summary` dijumlahkan dari `refCount`/`noteCount`. Ketuk kartu → `ProjectDetailActivity`. "+ New Project" → `ProjectFormDialog` (Task 4.2). "See all" → `sheet_activity.xml` (daftar `item_activity_row`).
+- [ ] **Step 1: Layout** — baris `text_title` (H1 "Research") + `btn_new_project` (`Widget.Libra.Button.Compact`, `ic_plus` + "+ New Project"); `text_summary` (Caption muted); `list_projects`; `cta_first_project`; header "Recent Activity" + `action_see_all`; `list_activity`; `state_loading`, `state_error`.
+- [ ] **Step 2: Perilaku** — `ListBinder` untuk kartu project (garis aksen rose dan wine bergantian) dan aktivitas. `text_summary` dijumlahkan dari `refCount`/`noteCount`. Ketuk kartu → `ProjectDetailActivity`. "+ New Project" → `ProjectFormDialog` (Task 4.2). "See all" → `sheet_activity.xml` (daftar `item_list_row`, lingkaran ikon di-tint `libra_burgundy`).
 - [ ] **Step 3: Verifikasi** — bandingkan dengan screenshot. Commit: `feat: add research workspace screen`.
 
 ### Task 4.2: Project Detail, form project, pilih project
@@ -369,7 +379,7 @@ public class MainActivity extends AppCompatActivity {
 - Create: `ui/research/ProjectDetailActivity.java`, `ProjectDetailViewModel.java`, `ProjectFormDialog.java`, `ProjectPickerSheet.java`
 - Create: `res/layout/activity_project_detail.xml`, `dialog_project_form.xml`, `sheet_project_picker.xml`
 
-- [ ] **Step 1: Layout** — toolbar (`btn_back`, `text_toolbar_title` "Project" di tengah, `btn_more` Circle `ic_ellipsis`). Kartu header `bg_tile` radius 16: `text_subject` (pill), `chip_status`, `text_title` (Headline), `text_description` (BodySmall muted), `project_progress` (`LinearProgressIndicator` rose), `text_progress` (Caption). `segmented` ("References" / "Notes"). Baris tombol: `btn_add_reference` (Ghost, `ic_plus`) dan `btn_write_note` (Compact Accent, `ic_pen_line`). `list_references` dan `text_notes_label` + `list_notes` di dalam `state_content`; `state_empty`.
+- [ ] **Step 1: Layout** — toolbar (`btn_back`, `text_toolbar_title` "Project" di tengah, `btn_more` (`Widget.Libra.IconButton`, `ic_ellipsis`)). Kartu header `bg_tile` radius 16: `text_subject` (pill), `chip_status`, `text_title` (Headline), `text_description` (BodySmall muted), `project_progress` (`LinearProgressIndicator` rose), `text_progress` (Caption). `segmented` ("References" / "Notes"). Baris tombol: `btn_add_reference` (Ghost, `ic_plus`) dan `btn_write_note` (Compact Accent, `ic_pen_line`). `list_references` dan `text_notes_label` + `list_notes` di dalam `state_content`; `state_empty`.
 - [ ] **Step 2: `ProjectFormDialog`** — `MaterialAlertDialogBuilder` dengan `dialog_project_form.xml`: `input_title`, `spinner_subject`, `input_description`. Judul kosong → error.
 - [ ] **Step 3: `ProjectPickerSheet`** — daftar project dengan `CheckBox` + "New project…"; hasil `ArrayList<String>` ID lewat `setFragmentResult("projects", bundle)`.
 - [ ] **Step 4: Perilaku** — `text_progress` = "62% · 8 of 13 papers · 2 notes this week" (reference `read` ÷ semua; note yang `updatedAt` tujuh hari terakhir). `btn_more` → `PopupMenu`: Edit, Mark done, Export bibliography, Delete (konfirmasi). `btn_add_reference` → `MainActivity.intent(TAB_DISCOVER)`; `btn_write_note` → `NoteEditorActivity`. Tap reference → `ReferenceDetailActivity`; tap note → `NoteEditorActivity`; long-press note → konfirmasi hapus.
@@ -395,7 +405,7 @@ public class MainActivity extends AppCompatActivity {
 - Create: `ui/research/NoteEditorActivity.java`, `NoteEditorViewModel.java`
 - Create: `ui/common/NoteFormatter.java`, `res/layout/activity_note_editor.xml`
 
-- [ ] **Step 1: Layout** — baris atas: `btn_source` (pill `bg_circle`, `ic_book_open` rose, teks "Clean Code · p. 120") dan `btn_save` (Compact Primary). `input_title` (H2) + `btn_edit_title` (`ic_pencil_line`, `libra_slate`). Baris alat: `btn_bold`, `btn_italic`, `btn_list`, `btn_quote` (`ImageButton` 32 dp lingkaran `libra_charcoal` + garis; `btn_bold` berwarna rose) dan `text_word_count` (Caption muted). `input_body` (BodyLarge, `gravity` top). Kutipan: teks `libra_blush` dengan `lora_regular`.
+- [ ] **Step 1: Layout** — baris atas: `btn_source` (pill `bg_circle`, `ic_book_open` rose, teks "Clean Code · p. 120") dan `btn_save` (`Widget.Libra.Button.Compact`). `input_title` (H2) + `btn_edit_title` (`ic_pencil_line`, `libra_slate`). Baris alat: `btn_bold`, `btn_italic`, `btn_list`, `btn_quote` (`ImageButton` 32 dp lingkaran `libra_charcoal` + garis; `btn_bold` berwarna rose) dan `text_word_count` (Caption muted). `input_body` (BodyLarge, `gravity` top). Kutipan: teks `libra_blush` dengan `lora_regular`.
 - [ ] **Step 2: `NoteFormatter`**
 
 ```java

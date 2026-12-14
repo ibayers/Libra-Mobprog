@@ -68,14 +68,14 @@ Project sudah dibuat (13 Des 2026) di `/home/bryancarlos/Libra` dengan template 
 - Modify: `.gitignore`
 - Create oleh `git init`: `.git/`
 
-- [ ] **Step 1: Pindahkan dokumen ke dalam project** — Run:
+- [x] **Step 1: Pindahkan dokumen ke dalam project** — Run:
 
 ```bash
 mv "/home/bryancarlos/Documents/VsCode/project android/Libra Mobprog lec/docs" "/home/bryancarlos/Documents/VsCode/project android/Libra Mobprog lec/tools" /home/bryancarlos/Libra/
 ```
 
   Expected: `/home/bryancarlos/Libra/docs/superpowers/specs/2026-12-12-libra-sdd.md` dan `/home/bryancarlos/Libra/tools/lucide2vd.py` ada. Setelah ini folder kerja lama tidak dipakai lagi.
-- [ ] **Step 2: Ganti `.gitignore`** dengan:
+- [x] **Step 2: Ganti `.gitignore`** dengan:
 
 ```gitignore
 *.iml
@@ -95,8 +95,8 @@ captures/
 .DS_Store
 ```
 
-- [ ] **Step 3: Git** — `git init`, lalu `git add -A && git commit -m "chore: scaffold Libra Android project with design docs"`. Expected: `git status` bersih dan `local.properties` tidak terlacak.
-- [ ] **Step 4: Emulator** — AVD `Pixel_9` sudah ada (API 35, 1080×2424, 420 dpi). Jalankan lewat Device Manager Android Studio, atau tanpa jendela:
+- [x] **Step 3: Git** — `git init`, lalu `git add -A && git commit -m "chore: scaffold Libra Android project with design docs"`. Expected: `git status` bersih dan `local.properties` tidak terlacak.
+- [x] **Step 4: Emulator** — AVD `Pixel_9` sudah ada (API 35, 1080×2424, 420 dpi). Jalankan lewat Device Manager Android Studio, atau tanpa jendela:
 
 ```bash
 "$ANDROID_HOME/emulator/emulator" -avd Pixel_9 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader &
@@ -105,14 +105,14 @@ adb shell 'until [ "$(getprop sys.boot_completed)" = "1" ]; do sleep 2; done'
 ```
 
   Expected: `adb devices` menampilkan `emulator-5554` dengan status `device`. Layar emulator ini 411 dp lebar. Untuk membandingkan tampilan dengan frame desain (360 dp), set sementara `adb shell wm density 480` dan kembalikan dengan `adb shell wm density reset`. (Perintah `wm density` belum diuji di mesin ini; bila tidak berpengaruh, bandingkan pada lebar 411 dp.)
-- [ ] **Step 5: Verifikasi** — `./gradlew assembleDebug` → `BUILD SUCCESSFUL`; aplikasi template terpasang dan tampil. Sudah terbukti 13 Des 2026: build 59 detik, "Hello World!" tampil di `Pixel_9`.
+- [x] **Step 5: Verifikasi** — `./gradlew assembleDebug` → `BUILD SUCCESSFUL`; aplikasi template terpasang dan tampil. Sudah terbukti 13 Des 2026: build 59 detik, "Hello World!" tampil di `Pixel_9`.
 
 ### Task 0.2: Dependensi
 
 **Files:**
 - Modify: `gradle/libs.versions.toml`, `app/build.gradle.kts`, `app/src/main/AndroidManifest.xml`
 
-- [ ] **Step 1: `libs.versions.toml`** (bagian yang belum ada):
+- [x] **Step 1: `libs.versions.toml`** (bagian yang belum ada):
 
 ```toml
 [versions]
@@ -130,7 +130,7 @@ androidx-lifecycle-viewmodel = { group = "androidx.lifecycle", name = "lifecycle
 androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
 ```
 
-- [ ] **Step 2: `app/build.gradle.kts`** — ganti `minSdk = 23` menjadi `minSdk = 26` (Firebase Auth 25 dan WorkManager 2.12 mensyaratkan ≥ 24; `java.time` tanpa desugaring mensyaratkan 26), lalu tambah dependensi (lewati yang sudah ada dari template):
+- [x] **Step 2: `app/build.gradle.kts`** — ganti `minSdk = 23` menjadi `minSdk = 26` (Firebase Auth 25 dan WorkManager 2.12 mensyaratkan ≥ 24; `java.time` tanpa desugaring mensyaratkan 26), lalu tambah dependensi (lewati yang sudah ada dari template):
 
 ```kotlin
 implementation(libs.androidx.core.splashscreen)
@@ -140,15 +140,15 @@ implementation(libs.androidx.lifecycle.viewmodel)
 implementation(libs.androidx.recyclerview)
 ```
 
-- [ ] **Step 3: Manifest** — di `<application>` ganti `android:allowBackup="true"` menjadi `android:allowBackup="false"`, hapus atribut `android:dataExtractionRules` dan `android:fullBackupContent`, lalu hapus `app/src/main/res/xml/backup_rules.xml` dan `data_extraction_rules.xml`. `android:label` milik template sudah benar.
-- [ ] **Step 4: Verifikasi** — `./gradlew assembleDebug` → `BUILD SUCCESSFUL`. Commit: `chore: add UI dependencies`.
+- [x] **Step 3: Manifest** — di `<application>` ganti `android:allowBackup="true"` menjadi `android:allowBackup="false"` dan biarkan atribut `android:dataExtractionRules="@xml/data_extraction_rules"` serta `android:fullBackupContent="@xml/backup_rules"`. Isi `app/src/main/res/xml/data_extraction_rules.xml` (`<data-extraction-rules>` dengan `<cloud-backup>` dan `<device-transfer>`) dan `backup_rules.xml` (`<full-backup-content>`) dengan `<exclude domain="…" path="." />` untuk kelima domain: `root`, `file`, `database`, `sharedpref`, `external`. `allowBackup="false"` saja tidak selalu mematikan pemindahan antar-perangkat di Android 12+. `android:label` milik template sudah benar.
+- [x] **Step 4: Verifikasi** — `./gradlew assembleDebug` → `BUILD SUCCESSFUL`. Commit: `chore: add UI dependencies`.
 
 ### Task 0.3: Font
 
 **Files:**
 - Create: `app/src/main/res/font/dm_sans_regular.ttf`, `dm_sans_medium.ttf`, `dm_sans_semibold.ttf`, `dm_sans_bold.ttf`, `lora_regular.ttf`, `lora_bold.ttf`
 
-- [ ] **Step 1: Unduh font variabel dan buat instance statik** (`fonttools` sudah terpasang):
+- [x] **Step 1: Unduh font variabel dan buat instance statik** (`fonttools` sudah terpasang):
 
 ```bash
 W=/tmp/libra-fonts && mkdir -p "$W" && cd "$W"
@@ -163,15 +163,15 @@ python3 -m fontTools.varLib.instancer "DMSans[opsz,wght].ttf" wght=600 opsz=14 -
 python3 -m fontTools.varLib.instancer "DMSans[opsz,wght].ttf" wght=700 opsz=14 -o "$F/dm_sans_bold.ttf"
 ```
 
-- [ ] **Step 2: Verifikasi** — `ls app/src/main/res/font` menampilkan 6 file. Commit: `chore: add DM Sans and Lora fonts`.
+- [x] **Step 2: Verifikasi** — `ls app/src/main/res/font` menampilkan 6 file. Commit: `chore: add DM Sans and Lora fonts`.
 
 ### Task 0.4: Ikon Lucide
 
 **Files:**
 - Create: `app/src/main/res/drawable/ic_*.xml` (47 ikon)
 
-- [ ] **Step 1: Jalankan skrip** yang sudah ada di `tools/lucide2vd.py` — Run: `python3 -I tools/lucide2vd.py app/src/main/res/drawable`. Expected: `ok: 47 icons -> app/src/main/res/drawable`. Skrip ini memeriksa dirinya sendiri lebih dulu (lima `assert` geometri).
-- [ ] **Step 2: Verifikasi** — `grep -L 'pathData="[^"]' app/src/main/res/drawable/ic_*.xml` tidak menampilkan apa pun; `./gradlew assembleDebug` lulus. Commit: `chore: add Lucide icons as vector drawables`.
+- [x] **Step 1: Jalankan skrip** yang sudah ada di `tools/lucide2vd.py` — Run: `python3 -I tools/lucide2vd.py app/src/main/res/drawable`. Expected: `ok: 47 icons -> app/src/main/res/drawable`. Skrip ini memeriksa dirinya sendiri lebih dulu (enam `assert`: lima geometri dan satu untuk aturan satu `<path>` per elemen SVG). Periksa hasilnya secara visual: ubah tiap vector menjadi SVG dan rangkai jadi satu lembar kontak (dilakukan 13 Des 2026 untuk 47 ikon).
+- [x] **Step 2: Verifikasi** — `grep -L 'pathData="[^"]' app/src/main/res/drawable/ic_*.xml` tidak menampilkan apa pun; `./gradlew assembleDebug` lulus. Commit: `chore: add Lucide icons as vector drawables`.
 
 ### Task 0.5: Token desain
 
@@ -181,10 +181,10 @@ python3 -m fontTools.varLib.instancer "DMSans[opsz,wght].ttf" wght=700 opsz=14 -
 - Create: `app/src/main/res/drawable/bg_card.xml`, `bg_card_large.xml`, `bg_tile.xml`, `bg_bento.xml`, `bg_circle.xml`, `bg_status_want.xml`, `bg_status_reading.xml`, `bg_status_finished.xml`, `bg_accent_bar.xml`, `bg_search_bar.xml`, `bg_segment.xml`, `bg_segment_item.xml`, `bg_alert_offline.xml`, `bg_cover.xml`
 - Modify: `app/src/main/AndroidManifest.xml`
 
-- [ ] **Step 1: `colors.xml`, `themes.xml`, `text_styles.xml`, `styles.xml`** — salin persis dari SDD §8.1, §8.2, §8.3 (tabel), dan §8.6 (blok `styles.xml`). `values/colors.xml` dan `values/themes.xml` bawaan template diganti seluruhnya (tema template `Base.Theme.Libra` dihapus), dan folder `res/values-night/` dihapus.
-- [ ] **Step 2: `dimens.xml`** — dari tabel SDD §8.4.
-- [ ] **Step 3: Drawable bentuk dan ColorStateList** — dari dua tabel di SDD §8.6 (kecuali `bg_hero_glow.xml` — ikut ilustrasi di Task 0.6), ditambah `bg_cover.xml` (rounded rect, fill `libra_white`, radius 10 dp; warnanya di-tint saat dipakai). `bg_accent_bar.xml` dibuat dua kali: `bg_accent_bar_rose.xml` dan `bg_accent_bar_wine.xml` (hanya sudut kiri yang membulat 16 dp).
-- [ ] **Step 4: `strings.xml`** — `app_name` = Libra; label navigasi (`nav_home` … `nav_profile`); teks umum:
+- [x] **Step 1: `colors.xml`, `themes.xml`, `text_styles.xml`, `styles.xml`** — salin persis dari SDD §8.1, §8.2, §8.3 (tabel), dan §8.6 (blok `styles.xml`). `values/colors.xml` dan `values/themes.xml` bawaan template diganti seluruhnya (tema template `Base.Theme.Libra` dihapus), dan folder `res/values-night/` dihapus. SDD §8.2 dan §8.6 memuat isi file final hasil build — termasuk `parent=""` pada setiap style text appearance dan pada `ShapeAppearance.Libra.Sheet`.
+- [x] **Step 2: `dimens.xml`** — dari tabel SDD §8.4.
+- [x] **Step 3: Drawable bentuk dan ColorStateList** — dari dua tabel di SDD §8.6 (kecuali `bg_hero_glow.xml` — ikut ilustrasi di Task 0.6), ditambah `bg_cover.xml` (rounded rect, fill `libra_white`, radius 10 dp; warnanya di-tint saat dipakai). `bg_accent_bar.xml` dibuat dua kali: `bg_accent_bar_rose.xml` dan `bg_accent_bar_wine.xml` (hanya sudut kiri yang membulat 16 dp).
+- [x] **Step 4: `strings.xml`** — `app_name` = Libra; label navigasi (`nav_home` … `nav_profile`); teks umum:
 
 | Nama | Teks |
 | --- | --- |
@@ -196,40 +196,43 @@ python3 -m fontTools.varLib.instancer "DMSans[opsz,wght].ttf" wght=700 opsz=14 -
 | `discover_search_hint` | Search books, authors, or DOI… |
 
   Teks per layar ditambah di plan 1b.
-- [ ] **Step 5: `arrays.xml`** — `sort_options` (Recently added, Title, Author, Progress).
-- [ ] **Step 6: Manifest** — pastikan `android:theme="@style/Theme.Libra"` (template sudah memakai nama ini), `android:icon="@mipmap/ic_launcher"`, `android:roundIcon="@mipmap/ic_launcher_round"`.
-- [ ] **Step 7: Verifikasi** — `./gradlew assembleDebug`; aplikasi terbuka dengan latar hitam (#0B0B0D). Commit: `feat: add Libra Mindful Dark design tokens`.
+- [x] **Step 5: `arrays.xml`** — `sort_options` (Recently added, Title, Author, Progress).
+- [x] **Step 6: Manifest** — pastikan `android:theme="@style/Theme.Libra"` (template sudah memakai nama ini), `android:icon="@mipmap/ic_launcher"`, `android:roundIcon="@mipmap/ic_launcher_round"`.
+- [x] **Step 7: Verifikasi** — `./gradlew assembleDebug`; aplikasi terbuka dengan latar hitam (#0B0B0D). Commit: `feat: add Libra Mindful Dark design tokens`.
 
 ### Task 0.6: Ilustrasi dan ikon aplikasi
 
 **Files:**
 - Create (disalin): `app/src/main/res/drawable/ill_splash.xml`, `ill_onboarding_1.xml`, `ill_onboarding_2.xml`, `ill_onboarding_3.xml`, `ill_empty.xml`, `bg_hero_glow.xml`, `ic_launcher_foreground.xml`
 - Delete: `app/src/main/res/drawable-v24/`, `app/src/main/res/drawable/ic_launcher_background.xml`, `app/src/main/res/mipmap-*/ic_launcher*.webp`
-- Create: `app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml`, `ic_launcher_round.xml`
+- Create: `app/src/main/res/mipmap-anydpi/ic_launcher.xml`, `ic_launcher_round.xml`
 
-- [ ] **Step 1: Hapus ikon bawaan template** — folder `app/src/main/res/drawable-v24/` (di dalamnya ada `ic_launcher_foreground.xml` milik template, yang akan menimpa file bernama sama di `drawable/`), `app/src/main/res/drawable/ic_launcher_background.xml`, dan semua `app/src/main/res/mipmap-*/ic_launcher*.webp`.
-- [ ] **Step 2: Salin vektor** — Run: `cp docs/design/vectors/*.xml app/src/main/res/drawable/`. Expected: 7 file.
-- [ ] **Step 3: Ikon adaptif** — timpa `mipmap-anydpi-v26/ic_launcher.xml` dan `ic_launcher_round.xml` dengan isi yang sama:
+- [x] **Step 1: Hapus ikon bawaan template** — folder `app/src/main/res/drawable-v24/` (di dalamnya ada `ic_launcher_foreground.xml` milik template, yang akan menimpa file bernama sama di `drawable/`), `app/src/main/res/drawable/ic_launcher_background.xml`, dan semua `app/src/main/res/mipmap-*/ic_launcher*.webp`.
+- [x] **Step 2: Salin vektor** — Run: `cp docs/design/vectors/*.xml app/src/main/res/drawable/`. Expected: 7 file.
+- [x] **Step 3: Ikon adaptif** — ganti nama folder `mipmap-anydpi-v26` menjadi `mipmap-anydpi` (minSdk 26, jadi kualifikasi `-v26` tidak perlu), lalu timpa `ic_launcher.xml` dan `ic_launcher_round.xml` di dalamnya dengan isi yang sama:
 
 ```xml
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/libra_burgundy" />
     <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
 </adaptive-icon>
 ```
 
-- [ ] **Step 4: Verifikasi** — `./gradlew assembleDebug`; ikon aplikasi di launcher berwarna burgundy dengan bentuk blush. Commit: `chore: add illustrations and launcher icon`.
+  Bila AAPT2 melaporkan `drawable/ic_launcher_foreground` tidak ditemukan padahal filenya ada: merger resource incremental tertinggal setelah pemindahan folder. Jalankan `./gradlew :app:mergeDebugResources --rerun`, lalu build ulang.
+- [x] **Step 4: Verifikasi** — `./gradlew assembleDebug`; ikon aplikasi di launcher berwarna burgundy dengan bentuk blush. Commit: `chore: add illustrations and launcher icon`.
 
 ### Task 0.7: Layout bersama dan helper
 
 **Files:**
+- Create: `app/src/main/res/values/ids.xml` (`state_content`, `state_loading`, `state_empty`, `state_error`)
 - Create: `app/src/main/res/layout/view_section_header.xml`, `view_empty_state.xml`, `view_error_state.xml`, `view_loading.xml`, `view_offline_alert.xml`, `view_search_bar.xml`, `view_segmented.xml`, `view_home_skeleton.xml`
-- Create: `app/src/main/res/layout/item_book_cover.xml`, `item_book_carousel.xml`, `item_paper.xml`, `item_shelf_card.xml`, `item_project.xml`, `item_list_row.xml`, `item_activity_row.xml`, `item_catalog_row.xml`
-- Create: `app/src/main/java/com/example/libra/ui/common/UiState.java`, `ListBinder.java`, `Segmented.java`, `Covers.java`
+- Create: `app/src/main/res/layout/item_book_cover.xml`, `item_book_carousel.xml`, `item_paper.xml`, `item_shelf_card.xml`, `item_project.xml`, `item_list_row.xml`
+- Create: `app/src/main/java/com/example/libra/ui/common/UiState.java`, `ListBinder.java`, `Segmented.java`, `Covers.java`, `LibraActivity.java`
 - Create: `app/src/main/java/com/example/libra/util/StatusChip.java`, `Links.java`
 - Create: `app/src/main/java/com/example/libra/data/model/ReadingStatus.java`
 
-- [ ] **Step 1: Layout bersama** (ukuran dari SDD §8.4):
+- [x] **Step 1: Layout bersama** (ukuran dari SDD §8.4):
 
 | Layout | Isi dan ID |
 | --- | --- |
@@ -242,7 +245,7 @@ python3 -m fontTools.varLib.instancer "DMSans[opsz,wght].ttf" wght=700 opsz=14 -
 | `view_segmented` | `bg_segment`, 40 dp, padding 4: `seg_first`, `seg_second` (`TextView` weight 1, gravitasi tengah, background `bg_segment_item`, teks `segment_text`, Button) |
 | `view_home_skeleton` | Judul section (Section) + blok `libra_graphite` radius 14 sebagai pengganti kartu, tiga kelompok |
 
-- [ ] **Step 2: Item layout**
+- [x] **Step 2: Item layout**
 
 | Layout | Isi dan ID |
 | --- | --- |
@@ -252,18 +255,19 @@ python3 -m fontTools.varLib.instancer "DMSans[opsz,wght].ttf" wght=700 opsz=14 -
 | `item_shelf_card` | kartu `bg_card`: cover 96×144 + `text_title` (TitleBold), `text_author` (Caption, muted), `chip_status` (TextView Label, `bg_status_*`), `row_progress` (`LinearProgressIndicator` 4 dp) + `text_progress` (Caption) |
 | `item_project` | kartu `bg_card_large`: `accent_bar` (4 dp), `text_subject` (pill `bg_circle`, Caption, muted, huruf besar), `chip_status`, `text_title` (Title), `text_meta` (Caption), `btn_open` (lingkaran 32 dp `bg_circle`, `ic_arrow_up_right`) |
 | `item_list_row` | `icon_circle` (32 dp `bg_circle`) + `row_icon` + `text_title` (13 sp, 500, `libra_ink`) + `text_meta` (Caption) + `ic_chevron_right` (`libra_slate`) |
-| `item_activity_row` | `icon_circle` (`libra_burgundy`) + `row_icon` + `text_title` (BodySmall, 600) + `text_meta` (Caption) |
-| `item_catalog_row` | `text_title` (Body) + `ic_chevron_right` |
+| (baris aktivitas) | `item_list_row` dengan `icon_circle` di-tint `libra_burgundy` |
+| (baris katalog) | `item_list_row` dengan `icon_circle` disembunyikan |
 
   Setiap wadah cover memakai ID `cover_title`, `cover_author`, `cover_image` — dipakai `Covers`.
-- [ ] **Step 3: `ReadingStatus`** — enum `WANT_TO_READ`, `READING`, `FINISHED`.
-- [ ] **Step 4: `UiState`** — empat state eksklusif; view yang tidak ada di layout diabaikan:
+- [x] **Step 3: `ReadingStatus`** — enum `WANT_TO_READ`, `READING`, `FINISHED`.
+- [x] **Step 4: `UiState`** — empat state eksklusif; view yang tidak ada di layout diabaikan:
 
 ```java
 package com.example.libra.ui.common;
 
 import android.view.View;
 import android.widget.TextView;
+import com.example.libra.R;
 
 /** Mengatur state view bersama. Layout boleh menghilangkan state yang tidak relevan. */
 public final class UiState {
@@ -316,7 +320,7 @@ public final class UiState {
 }
 ```
 
-- [ ] **Step 5: `ListBinder`, `Segmented`, `Covers`**
+- [x] **Step 5: `ListBinder`, `Segmented`, `Covers`**
 
 ```java
 package com.example.libra.ui.common;
@@ -351,6 +355,7 @@ package com.example.libra.ui.common;
 
 import android.view.View;
 import android.view.ViewGroup;
+import com.example.libra.R;
 
 /** Segmented toggle dua tab (view_segmented.xml). */
 public final class Segmented {
@@ -411,7 +416,7 @@ public final class Covers {
 }
 ```
 
-- [ ] **Step 6: `StatusChip` dan `Links`**
+- [x] **Step 6: `StatusChip` dan `Links`**
 
 ```java
 package com.example.libra.util;
@@ -469,7 +474,7 @@ public final class Links {
 }
 ```
 
-- [ ] **Step 7: Verifikasi** — `./gradlew assembleDebug`; `view_*` dan item layout tampil benar di preview dengan tema `Theme.Libra`. Commit: `feat: add shared layouts and UI helpers`.
+- [x] **Step 7: Verifikasi** — `./gradlew assembleDebug`; `view_*` dan item layout tampil benar di preview dengan tema `Theme.Libra`. **Step 8: Pemeriksaan saat berjalan** — tanpa Android Studio, inflate keempat belas layout `view_*` dan `item_*` di layar sementara (ganti `MainActivity` untuk sementara, isi `cover_image` dengan bitmap), pasang di emulator, periksa lewat `adb exec-out screencap` dan `adb logcat -b crash`, lalu kembalikan `MainActivity` dan buang layar itu sebelum commit. Commit: `feat: add shared layouts and UI helpers`.
 
 ## Milestone 1 — Logika murni (TDD)
 
@@ -481,7 +486,7 @@ Hasil: tiga class logika teruji. Dikerjakan sebelum layar yang memakainya.
 - Create: `app/src/main/java/com/example/libra/logic/Progress.java`
 - Test: `app/src/test/java/com/example/libra/logic/ProgressTest.java`
 
-- [ ] **Step 1: Tulis test yang gagal**
+- [x] **Step 1: Tulis test yang gagal**
 
 ```java
 package com.example.libra.logic;
@@ -522,8 +527,8 @@ public class ProgressTest {
 }
 ```
 
-- [ ] **Step 2: Jalankan** — Run: `./gradlew testDebugUnitTest --tests "com.example.libra.logic.ProgressTest"`. Expected: FAIL — `cannot find symbol: class Progress`.
-- [ ] **Step 3: Implementasi minimal**
+- [x] **Step 2: Jalankan** — Run: `./gradlew testDebugUnitTest --tests "com.example.libra.logic.ProgressTest"`. Expected: FAIL — `cannot find symbol: class Progress`.
+- [x] **Step 3: Implementasi minimal**
 
 ```java
 package com.example.libra.logic;
@@ -561,8 +566,8 @@ public final class Progress {
 }
 ```
 
-- [ ] **Step 4: Jalankan** — Expected: PASS (5 test).
-- [ ] **Step 5: Commit** — `git add app/src/main/java/com/example/libra/logic app/src/test && git commit -m "feat: add reading progress calculations"`.
+- [x] **Step 4: Jalankan** — Expected: PASS (5 test).
+- [x] **Step 5: Commit** — `git add app/src/main/java/com/example/libra/logic app/src/test && git commit -m "feat: add reading progress calculations"`.
 
 ### Task 1.2: `ReadingStats`
 
@@ -571,7 +576,7 @@ public final class Progress {
 - Create: `app/src/main/java/com/example/libra/logic/ReadingStats.java`
 - Test: `app/src/test/java/com/example/libra/logic/ReadingStatsTest.java`
 
-- [ ] **Step 1: POJO** — semua POJO model `implements Serializable`, field publik, waktu dalam epoch millis (0 = tidak ada):
+- [x] **Step 1: POJO** — semua POJO model `implements Serializable`, field publik, waktu dalam epoch millis (0 = tidak ada):
 
 ```java
 package com.example.libra.data.model;
@@ -590,7 +595,7 @@ public class ReadingSession implements Serializable {
 }
 ```
 
-- [ ] **Step 2: Tulis test yang gagal**
+- [x] **Step 2: Tulis test yang gagal**
 
 ```java
 package com.example.libra.logic;
@@ -646,8 +651,8 @@ public class ReadingStatsTest {
 }
 ```
 
-- [ ] **Step 3: Jalankan** — Run: `./gradlew testDebugUnitTest --tests "com.example.libra.logic.ReadingStatsTest"`. Expected: FAIL — `cannot find symbol: class ReadingStats`.
-- [ ] **Step 4: Implementasi minimal**
+- [x] **Step 3: Jalankan** — Run: `./gradlew testDebugUnitTest --tests "com.example.libra.logic.ReadingStatsTest"`. Expected: FAIL — `cannot find symbol: class ReadingStats`.
+- [x] **Step 4: Implementasi minimal**
 
 ```java
 package com.example.libra.logic;
@@ -710,8 +715,8 @@ public final class ReadingStats {
 }
 ```
 
-- [ ] **Step 5: Jalankan** — Expected: PASS (6 test).
-- [ ] **Step 6: Commit** — `git commit -am "feat: add reading streak, hours, and speed statistics"`.
+- [x] **Step 5: Jalankan** — Expected: PASS (6 test).
+- [x] **Step 6: Commit** — `git commit -am "feat: add reading streak, hours, and speed statistics"`.
 
 ### Task 1.3: `AuthValidator`
 
@@ -719,7 +724,7 @@ public final class ReadingStats {
 - Create: `app/src/main/java/com/example/libra/logic/AuthValidator.java`
 - Test: `app/src/test/java/com/example/libra/logic/AuthValidatorTest.java`
 
-- [ ] **Step 1: Tulis test yang gagal**
+- [x] **Step 1: Tulis test yang gagal**
 
 ```java
 package com.example.libra.logic;
@@ -756,8 +761,8 @@ public class AuthValidatorTest {
 }
 ```
 
-- [ ] **Step 2: Jalankan** — Run: `./gradlew testDebugUnitTest --tests "com.example.libra.logic.AuthValidatorTest"`. Expected: FAIL — `cannot find symbol`.
-- [ ] **Step 3: Implementasi minimal**
+- [x] **Step 2: Jalankan** — Run: `./gradlew testDebugUnitTest --tests "com.example.libra.logic.AuthValidatorTest"`. Expected: FAIL — `cannot find symbol`.
+- [x] **Step 3: Implementasi minimal**
 
 ```java
 package com.example.libra.logic;
@@ -805,11 +810,25 @@ public final class AuthValidator {
 }
 ```
 
-- [ ] **Step 4: Jalankan** — Expected: PASS (4 test).
-- [ ] **Step 5: Commit** — `git commit -am "feat: add auth form validation"`.
+- [x] **Step 4: Jalankan** — Expected: PASS (4 test).
+- [x] **Step 5: Commit** — `git commit -am "feat: add auth form validation"`.
 
 ## Pemeriksaan akhir plan 1a
 
-- [ ] `./gradlew testDebugUnitTest` → 15 test lulus.
-- [ ] `./gradlew assembleDebug` lulus; aplikasi terbuka gelap dengan ikon aplikasi baru.
-- [ ] Lanjutkan dengan plan 1b: `docs/superpowers/plans/2026-12-13-libra-1b-layar.md`.
+- [x] `./gradlew testDebugUnitTest` → 16 test lulus (15 dari plan ini + `ExampleUnitTest` bawaan template).
+- [x] `./gradlew assembleDebug` lulus; aplikasi terbuka gelap dengan ikon aplikasi baru (system splash menampilkan ikon baru di latar hitam).
+- [x] `./gradlew lintDebug` → 0 error. Sisa peringatan: `UnusedResources` (resource bersama menunggu dipakai di plan 1b) dan `AndroidGradlePluginVersion` (Gradle 9.9.4 tersedia; wrapper template sengaja tidak diubah).
+- [x] Lanjutkan dengan plan 1b: `docs/superpowers/plans/2026-12-13-libra-1b-layar.md`.
+
+## Hasil eksekusi (13–14 Des 2026)
+
+Dieksekusi inline di branch `plan-1a-fondasi-logika`. Hasil: build lulus, 16 unit test lulus, Lint 0 error, semua layout bersama terbuka di emulator tanpa crash. Hal yang berbeda dari draf plan dan sudah dikoreksi di atas maupun di SDD:
+
+1. **Aturan cadangan tidak dihapus.** Draf plan menyuruh menghapus `backup_rules.xml` dan `data_extraction_rules.xml`. Dokumentasi resmi menyatakan `allowBackup="false"` saja tidak selalu mematikan pemindahan data antar-perangkat di Android 12+, jadi kedua file dibuat ulang dengan pengecualian semua domain.
+2. **Skrip ikon punya bug.** Sub-path SVG yang digabung ke satu `pathData` merusak 39 ikon. Skrip sekarang membuat satu `<path>` per elemen SVG dan mengujinya lewat `assert`.
+3. **Ikon system bar.** Ikon mengikuti mode gelap sistem di Android 15+, jadi ditambah `LibraActivity` yang memaksanya terang.
+4. **Sudut cover** memakai `ShapeableImageView`, bukan `android:clipToOutline` (baru berlaku di API 31+).
+5. **Draf tema tidak ter-compile**: style text appearance butuh `parent=""`, atribut bentuk bottom sheet salah nama, `colorBackground` bukan atribut Material, dan tint switch bukan `materialSwitch*Tint`. Isi SDD §8.2, §8.3, §8.6 sudah diganti dengan file hasil build.
+6. **`res/values/ids.xml`** ditambahkan agar `UiState` ter-compile sebelum ada layout layar yang memakai ID tersebut.
+7. `item_activity_row.xml` dan `item_catalog_row.xml` tidak dibuat; `item_list_row.xml` dipakai untuk keduanya.
+8. Ikon adaptif dipindah ke `res/mipmap-anydpi/` dan diberi tag `<monochrome>`.
