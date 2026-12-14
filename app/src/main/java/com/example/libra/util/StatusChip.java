@@ -33,4 +33,11 @@ public final class StatusChip {
                 : status == ReadingStatus.FINISHED ? R.string.status_finished : R.string.status_want_to_read;
         return context.getString(res);
     }
+
+    /** Chip status project: aktif burgundy dengan teks putih, selesai graphite dengan teks muted. Teks diatur pemanggil. */
+    public static void project(TextView view, boolean active) {
+        view.setBackgroundResource(active ? R.drawable.bg_status_reading : R.drawable.bg_status_want);
+        view.setTextColor(ContextCompat.getColor(view.getContext(),
+                active ? R.color.libra_white : R.color.libra_ink_muted));
+    }
 }

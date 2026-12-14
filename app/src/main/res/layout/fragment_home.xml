@@ -1,8 +1,223 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sementara: baru judul layar. -->
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Home. Frame: 04-home.png, 04-home-empty.png, 04-home-offline.png -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:gravity="center"
-    android:text="@string/nav_home"
-    android:textAppearance="@style/TextAppearance.Libra.H1" />
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:id="@+id/state_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="32dp">
+
+            <!-- Header: merek, lonceng, avatar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/margin_screen"
+                android:paddingTop="8dp"
+                android:paddingEnd="@dimen/margin_screen">
+
+                <TextView
+                    android:id="@+id/text_brand"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/app_name"
+                    android:textAppearance="@style/TextAppearance.Libra.Headline" />
+
+                <ImageButton
+                    android:id="@+id/btn_notifications"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_icon_button_36"
+                    android:backgroundTint="@color/libra_white"
+                    android:contentDescription="@string/home_notifications"
+                    android:padding="14dp"
+                    android:scaleType="centerInside"
+                    app:srcCompat="@drawable/ic_bell"
+                    app:tint="@color/libra_canvas" />
+
+                <TextView
+                    android:id="@+id/btn_avatar"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/bg_circle"
+                    android:backgroundTint="@color/libra_wine"
+                    android:gravity="center"
+                    android:textAppearance="@style/TextAppearance.Libra.LabelStrong"
+                    android:textColor="@color/libra_white"
+                    tools:text="AM" />
+            </LinearLayout>
+
+            <include
+                android:id="@+id/banner_offline"
+                layout="@layout/view_offline_alert"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_screen"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="@dimen/margin_screen"
+                android:visibility="gone" />
+
+            <!-- Continue Reading -->
+            <LinearLayout
+                android:id="@+id/section_continue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/margin_screen"
+                android:paddingEnd="@dimen/margin_screen">
+
+                <include
+                    android:id="@+id/header_continue"
+                    layout="@layout/view_section_header" />
+
+                <FrameLayout
+                    android:id="@+id/hero_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <include
+                        android:id="@+id/hero"
+                        layout="@layout/view_home_hero" />
+
+                    <include
+                        android:id="@+id/state_empty"
+                        layout="@layout/view_empty_state"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- Research Workspace -->
+            <LinearLayout
+                android:id="@+id/section_research"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="vertical">
+
+                <include
+                    android:id="@+id/header_research"
+                    layout="@layout/view_section_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_screen"
+                    android:layout_marginEnd="@dimen/margin_screen" />
+
+                <LinearLayout
+                    android:id="@+id/list_projects"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/margin_screen"
+                    android:paddingEnd="@dimen/margin_screen" />
+
+                <TextView
+                    android:id="@+id/cta_first_project"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_gravity="center_horizontal"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center"
+                    android:paddingStart="@dimen/space_lg"
+                    android:paddingEnd="@dimen/space_lg"
+                    android:text="@string/home_cta_first_project"
+                    android:textAppearance="@style/TextAppearance.Libra.Label"
+                    android:textColor="@color/libra_white"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- For You -->
+            <LinearLayout
+                android:id="@+id/section_for_you"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="vertical">
+
+                <include
+                    android:id="@+id/header_for_you"
+                    layout="@layout/view_section_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_screen"
+                    android:layout_marginEnd="@dimen/margin_screen" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recycler_for_you"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:clipToPadding="false"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp" />
+
+                <TextView
+                    android:id="@+id/cta_show_for_you"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="12dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:paddingStart="@dimen/space_lg"
+                    android:paddingEnd="@dimen/space_lg"
+                    android:text="@string/home_action_show_for_you"
+                    android:textAppearance="@style/TextAppearance.Libra.Label"
+                    android:textColor="@color/libra_white"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Reading Activity -->
+            <LinearLayout
+                android:id="@+id/section_activity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/margin_screen"
+                android:paddingEnd="@dimen/margin_screen">
+
+                <include
+                    android:id="@+id/header_activity"
+                    layout="@layout/view_section_header" />
+
+                <include
+                    android:id="@+id/stat_strip"
+                    layout="@layout/view_stat_strip" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <include
+        android:id="@+id/state_loading"
+        layout="@layout/view_home_skeleton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <include
+            android:id="@+id/state_error"
+            layout="@layout/view_error_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+    </FrameLayout>
+</FrameLayout>

@@ -37,4 +37,34 @@
     <string name="discover_search_hint">Search books, authors, or DOI…</string>
     <string name="badge_open_access">Open Access</string>
     <string name="action_save_reference">Save reference</string>
+
+    <!-- Home -->
+    <string name="home_section_continue">Continue Reading</string>
+    <string name="home_section_research">Research Workspace</string>
+    <string name="home_section_for_you">For You</string>
+    <string name="home_section_activity">Reading Activity</string>
+    <string name="home_notifications">Notifications</string>
+    <string name="home_action_new">+ New</string>
+    <string name="home_action_hide">Hide</string>
+    <string name="home_action_show_for_you">Show recommendations</string>
+    <string name="home_cta_first_project">Create your first project</string>
+    <string name="home_cta_first_project_body">No research project yet.</string>
+    <string name="home_empty_title">Your shelf is waiting</string>
+    <string name="home_empty_body">Search Open Library and open-access papers to add your first title.</string>
+    <string name="home_empty_cta">Discover books</string>
+    <string name="home_hero_continue">Continue reading</string>
+    <string name="home_stat_books">Books</string>
+    <string name="home_stat_streak">Streak</string>
+    <string name="home_stat_month">This month</string>
+    <string name="home_progress_pages_left">%1$d%% · %2$d pages left</string>
+    <string name="home_progress_time_left">%1$d%% · %2$s left</string>
+    <string name="home_stat_padded">%1$02d</string>
+    <string name="home_stat_streak_value">%1$02dd</string>
+    <string name="home_stat_hours">%1$dh</string>
+    <string name="home_stat_minutes">%1$dm</string>
+
+    <!-- Project -->
+    <string name="project_active">Active</string>
+    <string name="project_done">Done</string>
+    <string name="project_meta">%1$d references · %2$d notes · Updated %3$s</string>
 </resources>
