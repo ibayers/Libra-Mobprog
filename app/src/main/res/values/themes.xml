@@ -40,6 +40,12 @@
         <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Libra.Sheet</item>
     </style>
 
+    <!-- Sudut cover buku untuk ShapeableImageView; bekerja di semua API yang didukung. -->
+    <style name="ShapeAppearance.Libra.Cover" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+
     <!-- Overlay: ditumpuk di atas bentuk bawaan bottom sheet, jadi tanpa induk. -->
     <style name="ShapeAppearance.Libra.Sheet" parent="">
         <item name="cornerFamilyTopLeft">rounded</item>

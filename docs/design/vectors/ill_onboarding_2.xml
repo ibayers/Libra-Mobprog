@@ -1,6 +1,9 @@
+<!-- Ilustrasi dari beberapa bentuk sederhana. Peringatan VectorRaster adalah panduan ukuran ikon; tidak relevan di sini. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:width="298dp" android:height="310dp"
-    android:viewportWidth="298" android:viewportHeight="310">
+    android:viewportWidth="298" android:viewportHeight="310"
+    tools:ignore="VectorRaster">
     <path android:fillColor="#E89EB5" android:pathData="M18,120 a78,78 0 1,0 156,0 a78,78 0 1,0 -156,0" />
     <path android:fillColor="#D8336B" android:pathData="M164,88 a44,44 0 1,0 88,0 a44,44 0 1,0 -88,0" />
     <path android:fillColor="#FFFFFF" android:pathData="M250,152 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0" />
