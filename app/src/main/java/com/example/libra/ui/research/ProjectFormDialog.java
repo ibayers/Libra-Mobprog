@@ -11,14 +11,13 @@ import android.widget.AutoCompleteTextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.DialogFragment;
 
 import com.example.libra.R;
 import com.example.libra.data.DummyData;
 import com.example.libra.data.model.Categories;
 import com.example.libra.data.model.Project;
+import com.example.libra.ui.common.Dialogs;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -85,7 +84,7 @@ public class ProjectFormDialog extends DialogFragment {
                 .setView(view)
                 .create();
         dialog.setOnShowListener(d -> {
-            keepAboveKeyboard(dialog);
+            Dialogs.keepAboveKeyboard(dialog);
             // Save diatur manual supaya dialog tidak tertutup saat judul masih kosong.
             view.findViewById(R.id.btn_save).setOnClickListener(v -> {
                 String title = inputTitle.getText() == null ? "" : inputTitle.getText().toString().trim();
@@ -106,22 +105,7 @@ public class ProjectFormDialog extends DialogFragment {
         return dialog;
     }
 
-    /**
-     * Di Android 15+ (edge-to-edge) jendela dialog tidak menyusut sendiri saat keyboard muncul,
-     * sehingga tombol Simpan tertutup keyboard. Sisakan ruang setinggi keyboard di bawah dialog;
-     * isi form (ScrollView) yang menggulir.
-     */
-    private static void keepAboveKeyboard(AlertDialog dialog) {
-        if (dialog.getWindow() == null) {
-            return;
-        }
-        ViewCompat.setOnApplyWindowInsetsListener(dialog.getWindow().getDecorView(), (v, insets) -> {
-            v.setPadding(0, 0, 0, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom);
-            return insets;
-        });
-        // Insets mungkin sudah aktif saat dialog muncul (keyboard terbuka lebih dulu).
-        dialog.getWindow().getDecorView().requestApplyInsets();
-    }
+
 
     private String createdId;
 

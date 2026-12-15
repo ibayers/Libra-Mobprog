@@ -119,6 +119,28 @@
     <string name="picker_title">Add to project</string>
     <string name="picker_new_project">New project…</string>
 
+    <!-- Notes Editor -->
+    <string name="note_source_none">Add source</string>
+    <string name="note_source_page">%1$s · p. %2$s</string>
+    <string name="note_source_choose">Choose a source</string>
+    <string name="note_source_shelf">Books on your shelf</string>
+    <string name="note_source_page_title">Page number</string>
+    <string name="note_source_page_hint">Page (optional)</string>
+    <string name="note_title_hint">Title</string>
+    <string name="note_body_hint">Start writing…</string>
+    <string name="note_select_text">Select text to format</string>
+    <string name="note_saved">Note saved</string>
+    <string name="note_action_edit_title">Edit title</string>
+    <string name="note_action_choose_source">Choose source</string>
+    <string name="note_action_bold">Bold</string>
+    <string name="note_action_italic">Italic</string>
+    <string name="note_action_list">Bulleted list</string>
+    <string name="note_action_quote">Quote</string>
+    <plurals name="note_word_count">
+        <item quantity="one">%1$d word</item>
+        <item quantity="other">%1$d words</item>
+    </plurals>
+
     <!-- Reference Detail -->
     <string name="reference_title">Reference</string>
     <string name="reference_pdf">PDF</string>

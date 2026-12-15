@@ -1,6 +1,8 @@
 package com.example.libra.ui.research;
 
 import android.content.Intent;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.Html;
@@ -39,6 +41,13 @@ public class ProjectDetailActivity extends LibraActivity {
     private ProjectDetailViewModel viewModel;
     private UiState uiState;
     private Segmented segmented;
+    private final ActivityResultLauncher<Intent> noteLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RESULT_OK) {
+                    notify(R.string.note_saved);
+                    viewModel.reload();
+                }
+            });
     private LinearLayout listReferences;
     private LinearLayout listNotes;
     private View blockNotes;
@@ -68,12 +77,18 @@ public class ProjectDetailActivity extends LibraActivity {
         findViewById(R.id.btn_more).setOnClickListener(this::showMoreMenu);
         findViewById(R.id.btn_add_reference)
                 .setOnClickListener(v -> startActivity(MainActivity.intent(this, MainActivity.TAB_DISCOVER)));
+        findViewById(R.id.btn_write_note)
+                .setOnClickListener(v -> noteLauncher.launch(new Intent(this, NoteEditorActivity.class)
+                        .putExtra(NoteEditorActivity.EXTRA_PROJECT_ID, id)));
 
         View segmentedView = findViewById(R.id.segmented);
         ((TextView) segmentedView.findViewById(R.id.seg_first)).setText(R.string.project_tab_references);
         ((TextView) segmentedView.findViewById(R.id.seg_second)).setText(R.string.project_tab_notes);
         segmented = Segmented.bind((ViewGroup) segmentedView,
                 v -> viewModel.setTab(segmented.selected()));
+
+        getSupportFragmentManager().setFragmentResultListener(ProjectPickerSheet.RESULT_PROJECTS, this,
+                (key, bundle) -> viewModel.reload());
 
         getSupportFragmentManager().setFragmentResultListener(ProjectFormDialog.RESULT_PROJECT, this,
                 (key, bundle) -> {
@@ -186,6 +201,9 @@ public class ProjectDetailActivity extends LibraActivity {
                 DateUtils.getRelativeTimeSpanString(note.updatedAt)));
         view.findViewById(R.id.row_chevron).setVisibility(View.GONE);
         tintCircle(view);
+        view.setOnClickListener(v -> noteLauncher.launch(new Intent(this, NoteEditorActivity.class)
+                .putExtra(NoteEditorActivity.EXTRA_PROJECT_ID, projectId())
+                .putExtra(NoteEditorActivity.EXTRA_NOTE, note)));
         view.setOnLongClickListener(v -> {
             confirmDeleteNote(note);
             return true;
@@ -238,6 +256,10 @@ public class ProjectDetailActivity extends LibraActivity {
                 .setPositiveButton(R.string.project_action_delete,
                         (dialog, which) -> viewModel.deleteNote(note))
                 .show();
+    }
+
+    private String projectId() {
+        return getIntent().getStringExtra(EXTRA_PROJECT_ID);
     }
 
     private void showMoreMenu(View anchor) {

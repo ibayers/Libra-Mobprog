@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notes Editor: sumber, judul, alat format, isi. Tanpa frame: token SDD §8. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- Baris atas: sumber catatan + simpan -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/margin_screen"
+        android:paddingTop="@dimen/space_sm"
+        android:paddingEnd="@dimen/margin_screen">
+
+        <LinearLayout
+            android:id="@+id/btn_source"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                app:srcCompat="@drawable/ic_book_open"
+                app:tint="@color/libra_rose" />
+
+            <TextView
+                android:id="@+id/text_source"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.Libra.Label"
+                android:textColor="@color/libra_ink"
+                tools:text="Clean Code · p. 120" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_save"
+            style="@style/Widget.Libra.Button.Compact"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_sm"
+            android:enabled="false"
+            android:text="@string/action_save" />
+    </LinearLayout>
+
+    <!-- Judul -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/margin_screen"
+        android:paddingEnd="@dimen/margin_screen">
+
+        <EditText
+            android:id="@+id/input_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@null"
+            android:hint="@string/note_title_hint"
+            android:importantForAutofill="no"
+            android:inputType="textCapSentences"
+            android:maxLines="2"
+            android:textAppearance="@style/TextAppearance.Libra.H2"
+            android:textColor="@color/libra_white"
+            android:textColorHint="@color/libra_ink_muted" />
+
+        <ImageButton
+            android:id="@+id/btn_edit_title"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/note_action_edit_title"
+            android:padding="14dp"
+            android:scaleType="centerInside"
+            app:srcCompat="@drawable/ic_pencil_line"
+            app:tint="@color/libra_slate" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="@dimen/margin_screen"
+        android:layout_marginTop="@dimen/space_sm"
+        android:layout_marginEnd="@dimen/margin_screen"
+        android:background="@color/libra_line" />
+
+    <!-- Alat format -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/space_md"
+        android:paddingEnd="@dimen/margin_screen">
+
+        <ImageButton
+            android:id="@+id/btn_bold"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_tool_button"
+            android:contentDescription="@string/note_action_bold"
+            android:padding="16dp"
+            android:scaleType="centerInside"
+            app:srcCompat="@drawable/ic_bold"
+            app:tint="@color/libra_rose" />
+
+        <ImageButton
+            android:id="@+id/btn_italic"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_tool_button"
+            android:contentDescription="@string/note_action_italic"
+            android:padding="16dp"
+            android:scaleType="centerInside"
+            app:srcCompat="@drawable/ic_italic"
+            app:tint="@color/libra_ink" />
+
+        <ImageButton
+            android:id="@+id/btn_list"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_tool_button"
+            android:contentDescription="@string/note_action_list"
+            android:padding="16dp"
+            android:scaleType="centerInside"
+            app:srcCompat="@drawable/ic_list"
+            app:tint="@color/libra_ink" />
+
+        <ImageButton
+            android:id="@+id/btn_quote"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_tool_button"
+            android:contentDescription="@string/note_action_quote"
+            android:padding="16dp"
+            android:scaleType="centerInside"
+            app:srcCompat="@drawable/ic_quote"
+            app:tint="@color/libra_ink" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/text_word_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Libra.Caption"
+            tools:text="12 words" />
+    </LinearLayout>
+
+    <!-- Isi catatan -->
+    <EditText
+        android:id="@+id/input_body"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/margin_screen"
+        android:layout_marginTop="@dimen/space_sm"
+        android:layout_marginEnd="@dimen/margin_screen"
+        android:layout_weight="1"
+        android:background="@null"
+        android:gravity="top"
+        android:hint="@string/note_body_hint"
+        android:importantForAutofill="no"
+        android:inputType="textMultiLine|textCapSentences"
+        android:textAppearance="@style/TextAppearance.Libra.BodyLarge"
+        android:textColor="@color/libra_ink"
+        android:textColorHint="@color/libra_ink_muted" />
+</LinearLayout>
