@@ -20,6 +20,29 @@
     <string name="interests_continue">Continue</string>
     <string name="interests_error_empty">Pick at least one topic to continue</string>
 
+    <!-- Auth: Login & Register -->
+    <string name="auth_login_heading">Welcome back</string>
+    <string name="auth_login_subheading">Sign in to continue reading and managing your research.</string>
+    <string name="auth_register_heading">Create your account</string>
+    <string name="auth_register_subheading">Track books, organize research projects, and write notes.</string>
+    <string name="auth_label_name">Name</string>
+    <string name="auth_label_email">Email</string>
+    <string name="auth_label_password">Password</string>
+    <string name="auth_label_confirm_password">Confirm password</string>
+    <string name="auth_toggle_password">Toggle password visibility</string>
+    <string name="auth_forgot_password">Forgot password?</string>
+    <string name="auth_forgot_placeholder">Password reset will be available once connected to Firebase.</string>
+    <string name="auth_sign_in">Sign in</string>
+    <string name="auth_create_account">Create account</string>
+    <string name="auth_new_to_libra">New to Libra?</string>
+    <string name="auth_create_one">Create an account</string>
+    <string name="auth_have_account">Already have an account?</string>
+    <string name="auth_terms">I agree to the Terms of Service and Privacy Policy</string>
+    <string name="auth_error_email">Enter a valid email address</string>
+    <string name="auth_error_password_short">At least 8 characters</string>
+    <string name="auth_error_mismatch">Passwords do not match</string>
+    <string name="auth_error_terms">Please accept the terms to continue</string>
+
     <!-- Navigasi -->
     <string name="nav_home">Home</string>
     <string name="nav_discover">Discover</string>
@@ -165,7 +188,6 @@
     <string name="profile_action_notifications">Notifications</string>
     <string name="profile_notifications_placeholder">Notification preferences are configured in a later update.</string>
     <string name="profile_reminders_placeholder">Reading reminders are configured in a later update.</string>
-    <string name="profile_signed_out_placeholder">Signed out</string>
 
     <!-- Notes Editor -->
     <string name="note_source_none">Add source</string>

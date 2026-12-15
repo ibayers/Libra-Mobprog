@@ -11,7 +11,6 @@ import androidx.annotation.NonNull;
 import com.example.libra.R;
 import com.example.libra.data.model.Categories;
 import com.example.libra.ui.common.LibraActivity;
-import com.example.libra.ui.main.MainActivity;
 import com.example.libra.util.Prefs;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
@@ -88,7 +87,7 @@ public class InterestsActivity extends LibraActivity {
         Prefs prefs = Prefs.get(this);
         prefs.setPendingInterests(interests);
         prefs.setOnboardingDone();
-        startActivity(new Intent(this, MainActivity.class));
+        startActivity(new Intent(this, LoginActivity.class));
         finish();
     }
 }

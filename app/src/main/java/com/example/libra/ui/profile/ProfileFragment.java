@@ -1,5 +1,6 @@
 package com.example.libra.ui.profile;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -18,6 +19,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.libra.BuildConfig;
 import com.example.libra.R;
 import com.example.libra.data.model.UserProfile;
+import com.example.libra.ui.auth.LoginActivity;
 import com.example.libra.ui.common.UiState;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
@@ -166,8 +168,9 @@ public class ProfileFragment extends Fragment {
                 .setTitle(R.string.profile_sign_out_title)
                 .setMessage(R.string.profile_sign_out_body)
                 .setNegativeButton(R.string.action_cancel, null)
-                .setPositiveButton(R.string.profile_row_sign_out, (dialog, which) ->
-                        Snackbar.make(root, R.string.profile_signed_out_placeholder, Snackbar.LENGTH_SHORT).show())
+                .setPositiveButton(R.string.profile_row_sign_out, (dialog, which) -> startActivity(
+                        new Intent(requireContext(), LoginActivity.class)
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK)))
                 .show());
     }
 
