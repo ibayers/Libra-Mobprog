@@ -119,6 +119,25 @@
     <string name="picker_title">Add to project</string>
     <string name="picker_new_project">New project…</string>
 
+    <!-- Reference Detail -->
+    <string name="reference_title">Reference</string>
+    <string name="reference_pdf">PDF</string>
+    <string name="reference_published">Published</string>
+    <string name="reference_publisher">Publisher</string>
+    <string name="reference_linked_projects">Linked projects</string>
+    <string name="reference_manage">Manage</string>
+    <string name="reference_abstract">Abstract</string>
+    <string name="reference_no_abstract">No abstract available.</string>
+    <string name="reference_mark_read">Mark as read</string>
+    <string name="reference_open_source">Open source</string>
+    <string name="reference_copy_citation">Copy citation</string>
+    <string name="reference_copied">Copied to clipboard</string>
+    <string name="reference_copy_doi">Copy DOI</string>
+    <string name="reference_footer">Added %1$s · Source: %2$s</string>
+    <string name="reference_unknown">—</string>
+    <string name="reference_source_openalex">OpenAlex</string>
+    <string name="reference_source_openlibrary">Open Library</string>
+
     <!-- Book Detail -->
     <string name="detail_about">About this book</string>
     <string name="detail_source">Source: Open Library</string>

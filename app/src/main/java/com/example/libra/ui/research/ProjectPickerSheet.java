@@ -26,7 +26,7 @@ import java.util.List;
  */
 public class ProjectPickerSheet extends BottomSheetDialogFragment {
     public static final String RESULT_PROJECTS = "projects";
-    private static final String KEY_IDS = "ids";
+    public static final String KEY_IDS = "ids";
 
     private List<Project> projects = new ArrayList<>();
 

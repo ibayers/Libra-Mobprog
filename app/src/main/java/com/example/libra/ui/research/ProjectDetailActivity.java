@@ -21,6 +21,7 @@ import com.example.libra.R;
 import com.example.libra.data.model.Note;
 import com.example.libra.data.model.Project;
 import com.example.libra.data.model.Reference;
+import com.example.libra.logic.Citation;
 import com.example.libra.ui.common.ListBinder;
 import com.example.libra.ui.common.LibraActivity;
 import com.example.libra.ui.common.Segmented;
@@ -172,7 +173,8 @@ public class ProjectDetailActivity extends LibraActivity {
         title.setText(reference.title);
         ((TextView) view.findViewById(R.id.text_meta)).setText(referenceMeta(reference));
         tintCircle(view);
-        // ReferenceDetailActivity dibuka dari sini di task 4.3.
+        view.setOnClickListener(v -> startActivity(new Intent(this, ReferenceDetailActivity.class)
+                .putExtra(ReferenceDetailActivity.EXTRA_REFERENCE, reference)));
     }
 
     /** Baris note: judul + "isi awal · Edited 2 hours ago". */
@@ -284,19 +286,7 @@ public class ProjectDetailActivity extends LibraActivity {
     private void export(ProjectDetailViewModel.ProjectUi ui) {
         StringBuilder text = new StringBuilder();
         for (Reference r : ui.references) {
-            text.append(r.authors.isEmpty() ? "" : r.authorText() + " (")
-                    .append(r.year == null ? "n.d." : r.year);
-            if (!r.authors.isEmpty()) {
-                text.append(").");
-            }
-            text.append(" ").append(r.title).append(".");
-            if (!r.publisher.isEmpty()) {
-                text.append(" ").append(r.publisher).append(".");
-            }
-            if (!r.doi.isEmpty()) {
-                text.append(" https://doi.org/").append(r.doi);
-            }
-            text.append("\n\n");
+            text.append(Citation.apa(r)).append("\n\n");
         }
         Intent intent = new Intent(Intent.ACTION_SEND);
         intent.setType("text/plain");
