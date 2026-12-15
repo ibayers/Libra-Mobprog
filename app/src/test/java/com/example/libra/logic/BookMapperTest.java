@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import com.example.libra.data.api.dto.OlDoc;
+import com.example.libra.data.api.dto.OlWork;
 import com.example.libra.data.model.Book;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -76,6 +77,15 @@ public class BookMapperTest {
         assertEquals("Plain", BookMapper.descriptionText("Plain"));
         assertEquals("A handbook of agile software craftsmanship.", BookMapper.descriptionText(wrapped));
         assertEquals("", BookMapper.descriptionText(null));
+    }
+
+    @Test public void firstEditionDescriptionSkipsEditionsWithoutOne() {
+        OlWork plain = new OlWork();
+        plain.description = "From the back cover.";
+        OlWork missing = new OlWork();
+
+        assertEquals("From the back cover.", BookMapper.firstEditionDescription(Arrays.asList(null, missing, plain)));
+        assertEquals("", BookMapper.firstEditionDescription(null));
     }
 
     private static OlDoc doc(String key, String title) {

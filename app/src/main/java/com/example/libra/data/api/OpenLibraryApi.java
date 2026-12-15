@@ -1,5 +1,6 @@
 package com.example.libra.data.api;
 
+import com.example.libra.data.api.dto.OlEditions;
 import com.example.libra.data.api.dto.OlSearch;
 import com.example.libra.data.api.dto.OlWork;
 import java.util.Map;
@@ -15,4 +16,8 @@ public interface OpenLibraryApi {
     /** GET works/OL17618370W.json — dua segmen agar "/" tidak di-encode. */
     @GET("{type}/{id}.json")
     Call<OlWork> work(@Path("type") String type, @Path("id") String id);
+
+    /** GET works/OL17618370W/editions.json — deskripsi sering hanya tersimpan di edisi. */
+    @GET("works/{id}/editions.json")
+    Call<OlEditions> editions(@Path("id") String id);
 }

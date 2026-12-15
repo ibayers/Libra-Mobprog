@@ -72,7 +72,6 @@
     <string name="error_generic">Something went wrong. Please try again.</string>
     <string name="error_source_unreachable">Couldn\'t reach %1$s. Check your connection and try again.</string>
     <string name="error_source_quota">The search service is busy right now. Please try again in a minute.</string>
-    <string name="source_open_library">Open Library</string>
     <string name="source_openalex">OpenAlex</string>
     <string name="loading_more">Loading more results…</string>
     <string name="no_browser">No browser available to open this link.</string>
@@ -94,7 +93,7 @@
     <string name="home_cta_first_project">Create your first project</string>
     <string name="home_cta_first_project_body">No research project yet.</string>
     <string name="home_empty_title">Your shelf is waiting</string>
-    <string name="home_empty_body">Search Open Library and open-access papers to add your first title.</string>
+    <string name="home_empty_body">Search Open Library and open-access papers to add your first title</string>
     <string name="home_empty_cta">Discover books</string>
     <string name="home_hero_continue">Continue reading</string>
     <string name="home_stat_books">Books</string>
@@ -235,12 +234,13 @@
 
     <!-- Book Detail -->
     <string name="detail_about">About this book</string>
+    <string name="detail_read_more">Read more</string>
+    <string name="detail_read_less">Read less</string>
     <string name="detail_source">Source: Open Library</string>
     <string name="detail_add_to_shelf">Add to My Books</string>
     <string name="detail_update_shelf">Update shelf</string>
     <string name="detail_add_to_research">Add to Research</string>
     <string name="detail_open_source">Open source page</string>
-    <string name="detail_description_dummy">This is a preview of the synopsis for %1$s. The real description is loaded from Open Library in the next phase.</string>
     <string name="action_back">Back</string>
     <string name="action_share">Share</string>
     <string name="action_add_to_shelf">Add to shelf</string>

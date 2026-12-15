@@ -16,17 +16,20 @@ import com.example.libra.data.model.ShelfEntry;
 import com.example.libra.ui.common.Covers;
 import com.example.libra.ui.common.LibraActivity;
 import com.example.libra.R;
+import com.example.libra.logic.BookMapper;
 import com.example.libra.util.Links;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.io.Serializable;
-import java.util.Locale;
 
 /** Book Detail (SDD §11). Fase ini: menambah/mengubah status lewat lembar status, tanpa penyimpanan asli. */
 public class BookDetailActivity extends LibraActivity {
     public static final String EXTRA_BOOK = "book";
 
+    private static final int DESCRIPTION_LINES = 4;
+
     private BookDetailViewModel viewModel;
+    private boolean expanded;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,8 +47,14 @@ public class BookDetailActivity extends LibraActivity {
 
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
         findViewById(R.id.btn_share).setOnClickListener(v -> share(book));
-        findViewById(R.id.btn_open_source).setOnClickListener(v -> Links.open(this, "https://openlibrary.org/search?q="
-                + book.title.replace(' ', '+')));
+        findViewById(R.id.btn_open_source).setOnClickListener(v -> Links.open(this, BookMapper.sourceUrl(book)));
+        TextView description = findViewById(R.id.text_description);
+        TextView readMore = findViewById(R.id.btn_read_more);
+        readMore.setOnClickListener(v -> {
+            expanded = !expanded;
+            description.setMaxLines(expanded ? Integer.MAX_VALUE : DESCRIPTION_LINES);
+            readMore.setText(expanded ? R.string.detail_read_less : R.string.detail_read_more);
+        });
         View shelf = findViewById(R.id.btn_add_shelf);
         View bookmark = findViewById(R.id.btn_bookmark);
         View.OnClickListener openSheet = v -> openStatusSheet();
@@ -56,6 +65,23 @@ public class BookDetailActivity extends LibraActivity {
                 (key, bundle) -> applyStatus(book, bundle.getString(StatusSheet.RESULT_STATUS)));
 
         viewModel.getEntry().observe(this, entry -> render(book, entry));
+        viewModel.getDescription().observe(this, this::showDescription);
+    }
+
+    /** Deskripsi asli; bagian About disembunyikan bila sumber tidak mempunyainya. */
+    private void showDescription(String text) {
+        boolean has = !text.isEmpty();
+        expanded = false;
+        findViewById(R.id.text_section_about).setVisibility(has ? View.VISIBLE : View.GONE);
+        TextView description = findViewById(R.id.text_description);
+        description.setVisibility(has ? View.VISIBLE : View.GONE);
+        description.setMaxLines(DESCRIPTION_LINES);
+        description.setText(text);
+        TextView readMore = findViewById(R.id.btn_read_more);
+        readMore.setText(R.string.detail_read_more);
+        // Jumlah baris baru diketahui setelah tata letak.
+        description.post(() -> readMore.setVisibility(has && description.getLineCount() > DESCRIPTION_LINES
+                ? View.VISIBLE : View.GONE));
     }
 
     private void openStatusSheet() {
@@ -78,7 +104,7 @@ public class BookDetailActivity extends LibraActivity {
     }
 
     private void render(Book book, ShelfEntry entry) {
-        Covers.text((ViewGroup) findViewById(R.id.cover), book.title, book.authorText());
+        Covers.bind((ViewGroup) findViewById(R.id.cover), book.title, book.authorText(), book.coverId, 'L');
         ((TextView) findViewById(R.id.text_title)).setText(book.title);
         ((TextView) findViewById(R.id.text_author)).setText(book.authorText());
         String meta = "";
@@ -104,8 +130,6 @@ public class BookDetailActivity extends LibraActivity {
 
         ((TextView) findViewById(R.id.btn_add_shelf)).setText(entry == null
                 ? R.string.detail_add_to_shelf : R.string.detail_update_shelf);
-        ((TextView) findViewById(R.id.text_description)).setText(
-                String.format(Locale.US, getString(R.string.detail_description_dummy), book.title));
     }
 
     private void share(Book book) {

@@ -185,7 +185,7 @@ public class DiscoverFragment extends Fragment {
     }
 
     private String sourceName(DiscoverViewModel.Tab tab) {
-        return getString(tab == DiscoverViewModel.Tab.BOOKS ? R.string.source_open_library
+        return getString(tab == DiscoverViewModel.Tab.BOOKS ? R.string.reference_source_openlibrary
                 : R.string.source_openalex);
     }
 

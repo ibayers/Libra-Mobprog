@@ -2,6 +2,7 @@ package com.example.libra.logic;
 
 import com.example.libra.data.Keys;
 import com.example.libra.data.api.dto.OlDoc;
+import com.example.libra.data.api.dto.OlWork;
 import com.example.libra.data.model.Book;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -64,6 +65,19 @@ public final class BookMapper {
         if (description instanceof Map) {
             Object value = ((Map<?, ?>) description).get("value");
             return value == null ? "" : value.toString();
+        }
+        return "";
+    }
+
+    /** Deskripsi pertama yang tersedia dari daftar edisi; "" bila tidak ada. */
+    public static String firstEditionDescription(List<OlWork> editions) {
+        if (editions != null) {
+            for (OlWork edition : editions) {
+                if (edition != null) {
+                    String text = descriptionText(edition.description);
+                    if (!text.isEmpty()) return text;
+                }
+            }
         }
         return "";
     }
