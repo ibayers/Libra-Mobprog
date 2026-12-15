@@ -15,9 +15,8 @@
         android:id="@+id/text_brand"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/dm_sans_bold"
         android:text="@string/app_name"
-        android:textColor="@color/libra_white"
+        android:textAppearance="@style/TextAppearance.Libra.Display"
         android:textSize="34sp" />
 
     <TextView

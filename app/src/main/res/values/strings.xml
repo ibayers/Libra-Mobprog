@@ -6,6 +6,15 @@
     <string name="splash_tagline">An app for mindful reading &amp; research</string>
     <string name="splash_caption">Read, track, organize.</string>
     <string name="splash_start">Start reading</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get started</string>
+    <string name="onboarding_title_1">Discover More</string>
+    <string name="onboarding_body_1">Find books and academic papers from trusted sources.</string>
+    <string name="onboarding_title_2">Organize Better</string>
+    <string name="onboarding_body_2">Group references, track your shelf, and keep notes alongside every project.</string>
+    <string name="onboarding_title_3">Read With Purpose</string>
+    <string name="onboarding_body_3">Log sessions, build a steady habit, and reflect on what you learn.</string>
 
     <!-- Navigasi -->
     <string name="nav_home">Home</string>

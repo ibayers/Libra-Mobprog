@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Satu halaman onboarding. Frame: 02-onboarding-discover.png -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/margin_screen"
+    android:paddingEnd="@dimen/margin_screen">
+
+    <ImageView
+        android:id="@+id/img_art"
+        android:layout_width="298dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:adjustViewBounds="true"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        tools:src="@drawable/ill_onboarding_1" />
+
+    <TextView
+        android:id="@+id/text_headline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_3xl"
+        android:textAppearance="@style/TextAppearance.Libra.H1"
+        tools:text="Discover More" />
+
+    <TextView
+        android:id="@+id/text_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_sm"
+        android:textAppearance="@style/TextAppearance.Libra.Body"
+        android:textColor="@color/libra_ink_muted"
+        tools:text="Find books and academic papers from trusted sources." />
+</LinearLayout>

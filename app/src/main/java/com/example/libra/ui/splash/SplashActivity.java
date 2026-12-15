@@ -6,6 +6,7 @@ import android.os.Bundle;
 import androidx.core.splashscreen.SplashScreen;
 
 import com.example.libra.R;
+import com.example.libra.ui.auth.OnboardingActivity;
 import com.example.libra.ui.common.LibraActivity;
 import com.example.libra.ui.main.MainActivity;
 import com.example.libra.util.Prefs;
@@ -23,7 +24,7 @@ public class SplashActivity extends LibraActivity {
         }
         setContentView(R.layout.activity_splash);
         findViewById(R.id.btn_start).setOnClickListener(v -> {
-            startActivity(new Intent(this, MainActivity.class));
+            startActivity(new Intent(this, OnboardingActivity.class));
             finish();
         });
     }
