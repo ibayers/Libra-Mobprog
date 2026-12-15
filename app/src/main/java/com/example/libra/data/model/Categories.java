@@ -16,7 +16,9 @@ public final class Categories {
     public static final List<Option> CATALOG = Collections.unmodifiableList(Arrays.asList(
             new Option("Technology", "technology"), new Option("Business", "business"),
             new Option("Science", "science"), new Option("Psychology", "psychology"),
-            new Option("Literature", "literature"), new Option("History", "history"),
+            new Option("Literature", "literature"),
+            // "history" saja dibalas 503 oleh Open Library; "world history" selalu berhasil.
+            new Option("History", "world history"),
             new Option("Education", "education"), new Option("Personal Development", "self-help")));
 
     public static final List<Option> BOOK_TOPICS = Collections.unmodifiableList(Arrays.asList(

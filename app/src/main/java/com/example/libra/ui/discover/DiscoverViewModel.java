@@ -1,33 +1,43 @@
 package com.example.libra.ui.discover;
 
+import android.app.Application;
 import android.os.Bundle;
 
+import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
 
-import com.example.libra.data.Batch;
-import com.example.libra.data.DummyData;
+import com.example.libra.data.Callback;
+import com.example.libra.data.Page;
 import com.example.libra.data.model.Book;
 import com.example.libra.data.model.Categories;
 import com.example.libra.data.model.Option;
 import com.example.libra.data.model.Reference;
+import com.example.libra.data.repo.OpenAlexRepository;
+import com.example.libra.data.repo.OpenLibraryRepository;
+import com.example.libra.logic.BookQuery;
+import com.example.libra.logic.PaperQuery;
+import com.example.libra.util.Prefs;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.List;
-import java.util.Locale;
+import java.util.Map;
 
 /**
  * State Discover. Dicakupkan ke Activity supaya Home bisa mengatur query/filter lalu memindah tab (SDD §11).
- * Pencarian dijalankan saat dikirim, bukan tiap ketikan.
+ * Pencarian baru hanya dijalankan saat kriteria dikirim (Enter, pil topik, katalog, filter), bukan tiap ketikan,
+ * sesuai batas laju Open Library satu permintaan per detik.
  */
-public class DiscoverViewModel extends ViewModel {
+public class DiscoverViewModel extends AndroidViewModel {
     public static final String RESULT_FILTERS = "filters";
     public static final String RESULT_CATALOG = "catalog";
 
     private static final String STATE_FILTERS = "state_filters";
+    private static final int PAGE_SIZE = 20;
 
     public enum Tab { BOOKS, PAPERS }
 
@@ -63,15 +73,20 @@ public class DiscoverViewModel extends ViewModel {
         public final State state;
         public final Tab tab;
         public final List<Object> results;
-        public final int total;
+        /** Jumlah total dari sumber, bukan jumlah yang sudah dimuat. */
+        public final long total;
         public final boolean openAccessOnly;
         /** true bila ada query, topik, kategori, atau filter yang aktif. */
         public final boolean filtered;
         /** Topik terpilih atau null. */
         public final Option topic;
+        /** Halaman berikutnya sedang dimuat; daftar sudah tampil. */
+        public final boolean loadingMore;
+        /** Sebab kegagalan bila state ERROR; null selain itu. */
+        public final Exception error;
 
-        DiscoverUi(State state, Tab tab, List<Object> results, int total, boolean openAccessOnly,
-                   boolean filtered, Option topic) {
+        DiscoverUi(State state, Tab tab, List<Object> results, long total, boolean openAccessOnly,
+                   boolean filtered, Option topic, boolean loadingMore, Exception error) {
             this.state = state;
             this.tab = tab;
             this.results = results;
@@ -79,21 +94,44 @@ public class DiscoverViewModel extends ViewModel {
             this.openAccessOnly = openAccessOnly;
             this.filtered = filtered;
             this.topic = topic;
+            this.loadingMore = loadingMore;
+            this.error = error;
         }
     }
 
-    private final MutableLiveData<DiscoverUi> ui =
-            new MutableLiveData<>(new DiscoverUi(State.LOADING, Tab.BOOKS, Collections.emptyList(), 0,
-                    false, false, null));
-    private Batch pending;
-    private List<Book> books = Collections.emptyList();
-    private List<Reference> references = Collections.emptyList();
+    /** Hasil dan status halaman satu tab. Pindah tab tidak memicu permintaan ulang. */
+    private static final class Source {
+        final List<Object> results = new ArrayList<>();
+        Option topic;
+        long total;
+        /** Naik tiap pencarian baru; respons dari pencarian sebelumnya dibuang. */
+        int request;
+        int page;
+        boolean loaded;
+        boolean loadingFirst;
+        boolean loadingMore;
+        boolean endReached;
+        Exception error;
+    }
+
+    private final OpenLibraryRepository books = new OpenLibraryRepository();
+    private final OpenAlexRepository papers = new OpenAlexRepository();
+    private final Map<Tab, Source> sources = new EnumMap<>(Tab.class);
+    private final MutableLiveData<DiscoverUi> ui = new MutableLiveData<>(
+            new DiscoverUi(State.LOADING, Tab.BOOKS, Collections.emptyList(), 0, false, false, null, false, null));
+    private final String defaultSubject;
     private Filters filters = new Filters();
     private Tab tab = Tab.BOOKS;
-    private Option topic;
     private String query = "";
     /** Kategori dari Catalog Sheet (subject), atau null. */
     private String subject;
+    /** Kegagalan halaman berikutnya yang belum ditampilkan sebagai Snackbar. */
+    private Exception moreError;
+
+    public DiscoverViewModel(Application application) {
+        super(application);
+        defaultSubject = BookQuery.trendingSubject(Prefs.get(application).pendingInterests());
+    }
 
     public LiveData<DiscoverUi> getUi() {
         return ui;
@@ -107,159 +145,178 @@ public class DiscoverViewModel extends ViewModel {
         return filters;
     }
 
-    /** Topik yang sedang dipilih atau null. */
+    /** Topik yang sedang dipilih di tab aktif, atau null. */
     public Option getTopic() {
-        return topic;
+        return source().topic;
     }
 
-    /** Memuat kedua sumber bersamaan; spinner hanya tampil bila belum ada data. */
+    /** Memuat tab aktif bila belum punya hasil; dipanggil Retry setelah kegagalan halaman pertama. */
     public void load() {
-        if (pending != null) {
-            return;
+        Source s = source();
+        if (s.error != null || (!s.loaded && !s.loadingFirst)) {
+            refresh();
+        } else {
+            publish();
         }
-        boolean hasData = !books.isEmpty() && !references.isEmpty();
-        if (!hasData) {
-            ui.setValue(new DiscoverUi(State.LOADING, tab, Collections.emptyList(), 0, false, false, topic));
-        }
-        pending = new Batch(2, () -> {
-            Batch batch = pending;
-            pending = null;
-            ui.setValue(batch.isFailed()
-                    ? new DiscoverUi(State.ERROR, tab, Collections.emptyList(), 0, false, false, topic)
-                    : build());
-        });
-        DummyData.books(pending.then(value -> books = value));
-        DummyData.references(pending.then(value -> references = value));
     }
 
-    /** Tiap tab punya daftar topik sendiri, jadi topik direset saat pindah tab. */
+    /** Tiap tab menyimpan topik dan hasilnya sendiri. */
     public void setTab(Tab newTab) {
         if (newTab == tab) {
             return;
         }
         tab = newTab;
-        topic = null;
-        republish();
+        load();
     }
 
     public void submit(String text) {
         query = text == null ? "" : text.trim();
-        republish();
+        refresh();
     }
 
+    /** Pil topik. "Open Access Papers" di tab Books pindah ke tab Academic. */
     public void setTopic(Option option) {
         if (option == Categories.CROSS_TAB && tab == Tab.BOOKS) {
             tab = Tab.PAPERS;
         }
-        topic = option;
-        republish();
+        source().topic = option;
+        refresh();
     }
 
+    /** Kategori dari Catalog Sheet; null atau kosong berarti tanpa kategori. */
     public void setSubject(String value) {
-        subject = value;
-        republish();
+        subject = value == null || value.trim().isEmpty() ? null : value.trim();
+        refresh();
     }
 
     public void applyFilters(Filters newFilters) {
         filters = newFilters;
-        republish();
+        refresh();
     }
 
-    private void republish() {
-        if (books.isEmpty() && references.isEmpty()) {
-            load();
+    /** Halaman berikutnya dari tab aktif; diabaikan bila sedang memuat atau hasil sudah habis. */
+    public void loadMore() {
+        Source s = source();
+        if (!s.loaded || s.loadingFirst || s.loadingMore || s.endReached || s.error != null) {
             return;
         }
-        ui.setValue(build());
+        s.loadingMore = true;
+        fetch(s, s.page + 1);
+        publish();
     }
 
-    private DiscoverUi build() {
-        String needle = query.toLowerCase(Locale.ROOT);
-        boolean oaOnly = filters.openAccessOnly || topic == Categories.CROSS_TAB;
-        List<Object> out = new ArrayList<>();
-        if (tab == Tab.BOOKS) {
-            for (Book b : books) {
-                if (matchesBook(b, needle)) {
-                    out.add(b);
+    /** Kegagalan halaman berikutnya yang belum ditampilkan; null bila tidak ada. */
+    public Exception takeMoreError() {
+        Exception error = moreError;
+        moreError = null;
+        return error;
+    }
+
+    private void refresh() {
+        Source s = source();
+        s.results.clear();
+        s.page = 0;
+        s.loaded = false;
+        s.endReached = false;
+        s.loadingMore = false;
+        s.loadingFirst = true;
+        s.error = null;
+        fetch(s, 1);
+        publish();
+    }
+
+    private void fetch(final Source s, final int page) {
+        final int id = ++s.request;
+        final Tab target = tab;
+        if (target == Tab.BOOKS) {
+            books.search(bookParams(s, page), new Callback<Page<Book>>() {
+                @Override public void onResult(Page<Book> result, Exception error) {
+                    deliver(target, s, id, page, result, error);
                 }
-            }
+            });
         } else {
-            for (Reference r : references) {
-                if (matchesPaper(r, needle, oaOnly)) {
-                    out.add(r);
+            papers.search(paperParams(s, page), new Callback<Page<Reference>>() {
+                @Override public void onResult(Page<Reference> result, Exception error) {
+                    deliver(target, s, id, page, result, error);
                 }
-            }
+            });
         }
-        boolean filtered = !needle.isEmpty() || topic != null || subject != null || !filters.isEmpty();
-        State state = out.isEmpty() ? State.EMPTY : State.CONTENT;
-        return new DiscoverUi(state, tab, Collections.unmodifiableList(out), out.size(),
-                tab == Tab.PAPERS && oaOnly, filtered, topic);
     }
 
-    private boolean matchesBook(Book b, String needle) {
-        if (topic != null && !mentions(b.title, b.categories, topic.value)) {
-            return false;
+    private void deliver(Tab target, Source s, int id, int page, Page<?> result, Exception error) {
+        if (id != s.request) {
+            return;  // kriteria sudah berubah sejak permintaan ini dikirim
         }
-        if (subject != null && !mentions(b.title, b.categories, subject)) {
-            return false;
-        }
-        if (!needle.isEmpty() && !mentions(b.title + " " + b.authorText(), b.categories, needle)) {
-            return false;
-        }
-        if (!filters.author.isEmpty() && !b.authorText().toLowerCase(Locale.ROOT)
-                .contains(filters.author.toLowerCase(Locale.ROOT))) {
-            return false;
-        }
-        if (filters.year > 0 && (b.year == null || b.year != filters.year)) {
-            return false;
-        }
-        if (!filters.doiOrIsbn.isEmpty() && !b.isbn13.contains(filters.doiOrIsbn)) {
-            return false;
-        }
-        return true;
-    }
-
-    private boolean matchesPaper(Reference r, String needle, boolean oaOnly) {
-        if (oaOnly && !r.openAccess) {
-            return false;
-        }
-        if (topic != null && !mentions(r.title, Collections.emptyList(), topic.value)) {
-            return false;
-        }
-        if (!needle.isEmpty() && !(r.title + " " + r.authorText()).toLowerCase(Locale.ROOT).contains(needle)) {
-            return false;
-        }
-        if (!filters.author.isEmpty() && !r.authorText().toLowerCase(Locale.ROOT)
-                .contains(filters.author.toLowerCase(Locale.ROOT))) {
-            return false;
-        }
-        if (r.year == null) {
-            if (filters.yearFrom > 0 || filters.yearTo > 0) {
-                return false;
-            }
+        boolean first = page == 1;
+        if (first) {
+            s.loadingFirst = false;
+            s.loaded = true;
         } else {
-            if (filters.yearFrom > 0 && r.year < filters.yearFrom) {
-                return false;
-            }
-            if (filters.yearTo > 0 && r.year > filters.yearTo) {
-                return false;
-            }
+            s.loadingMore = false;
         }
-        if (!filters.doiOrIsbn.isEmpty()
-                && !(r.doi + " " + r.isbn13).toLowerCase(Locale.ROOT).contains(filters.doiOrIsbn.toLowerCase(Locale.ROOT))) {
-            return false;
+        if (error != null) {
+            if (first) s.error = error;
+            else moreError = error;
+        } else {
+            if (first) s.total = result.total;
+            s.results.addAll(result.items);
+            s.page = page;
+            s.endReached = result.items.size() < PAGE_SIZE;
         }
-        return true;
+        if (target == tab) {
+            publish();
+        }
     }
 
-    /** Semua kata value harus muncul di judul atau kategori. */
-    private static boolean mentions(String text, List<String> categories, String value) {
-        String haystack = (text + " " + String.join(" ", categories)).toLowerCase(Locale.ROOT);
-        for (String token : value.toLowerCase(Locale.ROOT).split("\\s+")) {
-            if (!token.isEmpty() && !haystack.contains(token)) {
-                return false;
-            }
+    /** Tanpa query dan tanpa kategori, daftar awal memakai kategori dari minat user. */
+    private Map<String, String> bookParams(Source s, int page) {
+        // ponytail: pil topik menang atas kategori katalog; kirim dua parameter subject bila keduanya perlu digabung.
+        String category = s.topic != null ? s.topic.value
+                : subject != null ? subject : query.isEmpty() ? defaultSubject : null;
+        Map<String, String> p = BookQuery.build(query, category, filters.author, filters.language,
+                filters.doiOrIsbn, page);
+        if (filters.year > 0) {
+            p.put("first_publish_year", String.valueOf(filters.year));
         }
-        return true;
+        return p;
+    }
+
+    /** Tanpa kriteria apa pun, daftar awal adalah artikel open access tahun ini yang paling banyak dikutip. */
+    private Map<String, String> paperParams(Source s, int page) {
+        boolean oaOnly = filters.openAccessOnly || s.topic == Categories.CROSS_TAB;
+        boolean topicSearch = s.topic != null && s.topic != Categories.CROSS_TAB;
+        String topicFilter = topicSearch ? s.topic.value : subject;
+        boolean plain = query.isEmpty() && topicFilter == null && filters.author.isEmpty()
+                && filters.yearFrom == 0 && filters.yearTo == 0 && filters.doiOrIsbn.isEmpty();
+        if (plain) {
+            return PaperQuery.trending(LocalDate.now().getYear(), page);
+        }
+        return PaperQuery.build(query, filters.author, filters.yearFrom, filters.yearTo, filters.doiOrIsbn,
+                oaOnly, topicFilter == null ? "" : "title_and_abstract.search:" + topicFilter, page);
+    }
+
+    private void publish() {
+        Source s = source();
+        State state;
+        if (s.loadingFirst || !s.loaded) {
+            state = State.LOADING;
+        } else if (s.error != null) {
+            state = State.ERROR;
+        } else {
+            state = s.results.isEmpty() ? State.EMPTY : State.CONTENT;
+        }
+        boolean oaOnly = filters.openAccessOnly || s.topic == Categories.CROSS_TAB;
+        boolean filtered = !query.isEmpty() || s.topic != null || subject != null || !filters.isEmpty();
+        ui.setValue(new DiscoverUi(state, tab, Collections.unmodifiableList(new ArrayList<>(s.results)),
+                s.total, tab == Tab.PAPERS && oaOnly, filtered, s.topic, s.loadingMore, s.error));
+    }
+
+    private Source source() {
+        Source s = sources.get(tab);
+        if (s == null) {
+            s = new Source();
+            sources.put(tab, s);
+        }
+        return s;
     }
 }

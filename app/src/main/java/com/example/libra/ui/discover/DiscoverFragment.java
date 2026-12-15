@@ -10,6 +10,7 @@ import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -29,8 +30,10 @@ import com.example.libra.data.model.Reference;
 import com.example.libra.ui.common.DiscoverAdapter;
 import com.example.libra.ui.common.Segmented;
 import com.example.libra.ui.common.UiState;
+import com.example.libra.util.SourceErrors;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.List;
 
@@ -59,10 +62,6 @@ public class DiscoverFragment extends Fragment {
         @Override
         public void onSavePaper(Reference paper) {
         }
-
-        @Override
-        public void onLoadMore() {
-        }
     });
 
     @Nullable
@@ -80,6 +79,15 @@ public class DiscoverFragment extends Fragment {
         recycler = root.findViewById(R.id.recycler_results);
         resultsLabel = root.findViewById(R.id.text_results_label);
         recycler.setAdapter(adapter);
+
+        // RecyclerView di dalam ScrollView meng-bind semua item sekaligus, jadi halaman berikutnya diminta
+        // saat daftar digulir mendekati akhir, bukan saat item di-bind.
+        ScrollView scroller = root.findViewById(R.id.state_content);
+        scroller.setOnScrollChangeListener((v, x, y, oldX, oldY) -> {
+            if (y > oldY && y + scroller.getHeight() * 2 >= scroller.getChildAt(0).getHeight()) {
+                viewModel.loadMore();
+            }
+        });
 
         View segmentedView = root.findViewById(R.id.segmented);
         ((TextView) segmentedView.findViewById(R.id.seg_first)).setText(R.string.discover_tab_books);
@@ -136,7 +144,8 @@ public class DiscoverFragment extends Fragment {
             return;
         }
         if (ui.state == DiscoverViewModel.State.ERROR) {
-            uiState.error(getString(R.string.error_generic), v -> viewModel.load());
+            uiState.error(SourceErrors.message(requireContext(), ui.error, sourceName(ui.tab)),
+                    v -> viewModel.load());
             return;
         }
         // State kosong tetap menampilkan chip topik, jadi hanya pesannya yang ditampilkan.
@@ -147,6 +156,14 @@ public class DiscoverFragment extends Fragment {
             ((TextView) empty.findViewById(R.id.state_empty_title)).setText(R.string.discover_empty_title);
             ((TextView) empty.findViewById(R.id.state_empty_body)).setText(R.string.discover_empty_body);
             empty.findViewById(R.id.state_empty_cta).setVisibility(View.GONE);
+        }
+        requireView().findViewById(R.id.progress_more).setVisibility(ui.loadingMore ? View.VISIBLE : View.GONE);
+        Exception moreError = viewModel.takeMoreError();
+        if (moreError != null) {
+            Snackbar.make(requireView(), SourceErrors.message(requireContext(), moreError, sourceName(ui.tab)),
+                            Snackbar.LENGTH_LONG)
+                    .setAction(R.string.action_retry, v -> viewModel.loadMore())
+                    .show();
         }
         segmented.select(ui.tab == DiscoverViewModel.Tab.BOOKS ? 0 : 1);
         if (ui.tab != boundTab || ui.topic != boundTopic) {
@@ -167,6 +184,11 @@ public class DiscoverFragment extends Fragment {
         return ContextCompat.getColor(requireContext(), resId);
     }
 
+    private String sourceName(DiscoverViewModel.Tab tab) {
+        return getString(tab == DiscoverViewModel.Tab.BOOKS ? R.string.source_open_library
+                : R.string.source_openalex);
+    }
+
     private String label(DiscoverViewModel.DiscoverUi ui) {
         if (ui.tab == DiscoverViewModel.Tab.BOOKS) {
             return ui.filtered ? quantity(R.plurals.discover_results, ui.total)
@@ -176,8 +198,8 @@ public class DiscoverFragment extends Fragment {
                 ? R.plurals.discover_results_open_access : R.plurals.discover_results, ui.total);
     }
 
-    private String quantity(int pluralsRes, int amount) {
-        return getResources().getQuantityString(pluralsRes, amount, amount);
+    private String quantity(int pluralsRes, long amount) {
+        return getResources().getQuantityString(pluralsRes, (int) amount, amount);
     }
 
     private void bindTopics(DiscoverViewModel.Tab tab, Option selected) {

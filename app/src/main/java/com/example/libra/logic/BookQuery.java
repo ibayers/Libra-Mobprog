@@ -1,5 +1,8 @@
 package com.example.libra.logic;
 
+import com.example.libra.data.model.Categories;
+import com.example.libra.data.model.Option;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -22,6 +25,17 @@ public final class BookQuery {
         p.put("page", String.valueOf(Math.max(1, page)));
         p.put("fields", FIELDS);
         return p;
+    }
+
+    /**
+     * Subject daftar awal: kategori dari minat user, atau "science". Minat disimpan tanpa urutan,
+     * jadi yang dipakai adalah minat pertama menurut urutan CATALOG.
+     */
+    public static String trendingSubject(Collection<String> interests) {
+        for (Option option : Categories.CATALOG) {
+            if (interests.contains(option.label)) return option.value;
+        }
+        return "science";
     }
 
     private static void put(Map<String, String> p, String name, String value) {

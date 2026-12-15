@@ -113,6 +113,16 @@
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp" />
 
+                <!-- Indikator kecil di bawah daftar saat halaman berikutnya dimuat. -->
+                <ProgressBar
+                    android:id="@+id/progress_more"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:contentDescription="@string/loading_more"
+                    android:visibility="gone" />
+
                 <include
                     android:id="@+id/state_empty"
                     layout="@layout/view_empty_state"

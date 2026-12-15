@@ -3,6 +3,8 @@ package com.example.libra.logic;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.Map;
 import org.junit.Test;
 
@@ -26,5 +28,11 @@ public class BookQueryTest {
         assertEquals("eng", p.get("language"));
         assertEquals("9780132350884", p.get("isbn"));
         assertEquals("3", p.get("page"));
+    }
+
+    @Test public void trendingSubjectFollowsCatalogOrderAndFallsBackToScience() {
+        assertEquals("world history", BookQuery.trendingSubject(Arrays.asList("Personal Development", "History")));
+        assertEquals("science", BookQuery.trendingSubject(Collections.<String>emptyList()));
+        assertEquals("science", BookQuery.trendingSubject(Arrays.asList("Cooking")));
     }
 }

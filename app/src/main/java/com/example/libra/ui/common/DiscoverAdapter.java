@@ -17,8 +17,6 @@ import java.util.List;
 
 /** Daftar hasil Discover: grid kartu buku dan kartu artikel. */
 public final class DiscoverAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-    /** Saat daftar digulir sampai tiga item dari akhir, minta halaman berikutnya. */
-    private static final int LOAD_MORE_THRESHOLD = 3;
     private static final int BOOK = 0;
     private static final int PAPER = 1;
 
@@ -28,8 +26,6 @@ public final class DiscoverAdapter extends RecyclerView.Adapter<RecyclerView.Vie
         void onPaperClick(Reference paper);
 
         void onSavePaper(Reference paper);
-
-        void onLoadMore();
     }
 
     private final List<Object> items = new ArrayList<>();
@@ -60,9 +56,6 @@ public final class DiscoverAdapter extends RecyclerView.Adapter<RecyclerView.Vie
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-        if (position >= getItemCount() - LOAD_MORE_THRESHOLD) {
-            listener.onLoadMore();
-        }
         Object item = items.get(position);
         if (item instanceof Book) {
             bindBook(holder.itemView, (Book) item);
@@ -77,7 +70,7 @@ public final class DiscoverAdapter extends RecyclerView.Adapter<RecyclerView.Vie
     }
 
     private void bindBook(View view, Book book) {
-        Covers.text((ViewGroup) view.findViewById(R.id.cover), book.title, book.authorText());
+        Covers.bind((ViewGroup) view.findViewById(R.id.cover), book.title, book.authorText(), book.coverId);
         ((TextView) view.findViewById(R.id.text_title)).setText(book.title);
         String category = book.categories.isEmpty() ? "" : book.categories.get(0) + " · ";
         String year = book.year == null ? "" : String.valueOf(book.year);
