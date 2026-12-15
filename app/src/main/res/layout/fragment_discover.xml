@@ -12,10 +12,13 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <ScrollView
+        <!-- NestedScrollView, bukan ScrollView: anak diukur tanpa batas tinggi, jadi RecyclerView
+             wrap_content di dalamnya memuat seluruh hasil, bukan hanya baris yang muat di layar pertama. -->
+        <androidx.core.widget.NestedScrollView
             android:id="@+id/state_content"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:scrollbars="none">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -130,7 +133,7 @@
                     android:layout_height="wrap_content"
                     android:visibility="gone" />
             </LinearLayout>
-        </ScrollView>
+        </androidx.core.widget.NestedScrollView>
 
         <include
             android:id="@+id/state_loading"

@@ -106,6 +106,8 @@ public class DiscoverViewModel extends AndroidViewModel {
         long total;
         /** Naik tiap pencarian baru; respons dari pencarian sebelumnya dibuang. */
         int request;
+        /** Versi kriteria saat terakhir dimuat; berbeda dari criteriaVersion berarti hasilnya sudah usang. */
+        int criteria;
         int page;
         boolean loaded;
         boolean loadingFirst;
@@ -125,6 +127,8 @@ public class DiscoverViewModel extends AndroidViewModel {
     private String query = "";
     /** Kategori dari Catalog Sheet (subject), atau null. */
     private String subject;
+    /** Naik tiap query, kategori, atau filter berubah; tab lain memuat ulang dengan kriteria baru saat dibuka. */
+    private int criteriaVersion;
     /** Kegagalan halaman berikutnya yang belum ditampilkan sebagai Snackbar. */
     private Exception moreError;
 
@@ -150,14 +154,18 @@ public class DiscoverViewModel extends AndroidViewModel {
         return source().topic;
     }
 
-    /** Memuat tab aktif bila belum punya hasil; dipanggil Retry setelah kegagalan halaman pertama. */
+    /** Memuat tab aktif bila belum punya hasil atau kriterianya sudah berubah; dipanggil Retry setelah kegagalan. */
     public void load() {
         Source s = source();
-        if (s.error != null || (!s.loaded && !s.loadingFirst)) {
+        if (needsRefresh(s)) {
             refresh();
         } else {
             publish();
         }
+    }
+
+    private boolean needsRefresh(Source s) {
+        return !s.loadingFirst && (s.error != null || !s.loaded || s.criteria != criteriaVersion);
     }
 
     /** Tiap tab menyimpan topik dan hasilnya sendiri. */
@@ -171,6 +179,7 @@ public class DiscoverViewModel extends AndroidViewModel {
 
     public void submit(String text) {
         query = text == null ? "" : text.trim();
+        criteriaVersion++;
         refresh();
     }
 
@@ -186,18 +195,21 @@ public class DiscoverViewModel extends AndroidViewModel {
     /** Kategori dari Catalog Sheet; null atau kosong berarti tanpa kategori. */
     public void setSubject(String value) {
         subject = value == null || value.trim().isEmpty() ? null : value.trim();
+        criteriaVersion++;
         refresh();
     }
 
     public void applyFilters(Filters newFilters) {
         filters = newFilters;
+        criteriaVersion++;
         refresh();
     }
 
     /** Halaman berikutnya dari tab aktif; diabaikan bila sedang memuat atau hasil sudah habis. */
     public void loadMore() {
         Source s = source();
-        if (!s.loaded || s.loadingFirst || s.loadingMore || s.endReached || s.error != null) {
+        if (!s.loaded || s.loadingFirst || s.loadingMore || s.endReached || s.error != null
+                || s.criteria != criteriaVersion) {
             return;
         }
         s.loadingMore = true;
@@ -221,6 +233,7 @@ public class DiscoverViewModel extends AndroidViewModel {
         s.loadingMore = false;
         s.loadingFirst = true;
         s.error = null;
+        s.criteria = criteriaVersion;
         fetch(s, 1);
         publish();
     }
@@ -283,16 +296,21 @@ public class DiscoverViewModel extends AndroidViewModel {
 
     /** Tanpa kriteria apa pun, daftar awal adalah artikel open access tahun ini yang paling banyak dikutip. */
     private Map<String, String> paperParams(Source s, int page) {
-        boolean oaOnly = filters.openAccessOnly || s.topic == Categories.CROSS_TAB;
-        boolean topicSearch = s.topic != null && s.topic != Categories.CROSS_TAB;
-        String topicFilter = topicSearch ? s.topic.value : subject;
-        boolean plain = query.isEmpty() && topicFilter == null && filters.author.isEmpty()
-                && filters.yearFrom == 0 && filters.yearTo == 0 && filters.doiOrIsbn.isEmpty();
-        if (plain) {
+        if (trending(s)) {
             return PaperQuery.trending(LocalDate.now().getYear(), page);
         }
+        boolean topicSearch = s.topic != null && s.topic != Categories.CROSS_TAB;
+        String topicFilter = topicSearch ? s.topic.value : subject;
+        boolean oaOnly = filters.openAccessOnly || s.topic == Categories.CROSS_TAB;
         return PaperQuery.build(query, filters.author, filters.yearFrom, filters.yearTo, filters.doiOrIsbn,
                 oaOnly, topicFilter == null ? "" : "title_and_abstract.search:" + topicFilter, page);
+    }
+
+    /** True bila tab Academic tidak punya kriteria apa pun, sehingga daftar awalnya seluruhnya open access. */
+    private boolean trending(Source s) {
+        boolean topicSearch = s.topic != null && s.topic != Categories.CROSS_TAB;
+        return query.isEmpty() && !topicSearch && subject == null && filters.author.isEmpty()
+                && filters.yearFrom == 0 && filters.yearTo == 0 && filters.doiOrIsbn.isEmpty();
     }
 
     private void publish() {
@@ -305,7 +323,7 @@ public class DiscoverViewModel extends AndroidViewModel {
         } else {
             state = s.results.isEmpty() ? State.EMPTY : State.CONTENT;
         }
-        boolean oaOnly = filters.openAccessOnly || s.topic == Categories.CROSS_TAB;
+        boolean oaOnly = filters.openAccessOnly || s.topic == Categories.CROSS_TAB || trending(s);
         boolean filtered = !query.isEmpty() || s.topic != null || subject != null || !filters.isEmpty();
         ui.setValue(new DiscoverUi(state, tab, Collections.unmodifiableList(new ArrayList<>(s.results)),
                 s.total, tab == Tab.PAPERS && oaOnly, filtered, s.topic, s.loadingMore, s.error));

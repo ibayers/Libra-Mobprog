@@ -10,7 +10,6 @@ import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -80,9 +79,11 @@ public class DiscoverFragment extends Fragment {
         resultsLabel = root.findViewById(R.id.text_results_label);
         recycler.setAdapter(adapter);
 
-        // RecyclerView di dalam ScrollView meng-bind semua item sekaligus, jadi halaman berikutnya diminta
-        // saat daftar digulir mendekati akhir, bukan saat item di-bind.
-        ScrollView scroller = root.findViewById(R.id.state_content);
+        // RecyclerView di dalam NestedScrollView meng-bind semua item sekaligus, jadi halaman berikutnya
+        // diminta saat daftar digulir mendekati akhir, bukan saat item di-bind.
+        // ponytail: semua item ditata sekaligus tan daur ulang; jadikan RecyclerView wadah gulir dengan
+        // header sendiri bila daftar bisa mencapai ratusan item.
+        ViewGroup scroller = root.findViewById(R.id.state_content);
         scroller.setOnScrollChangeListener((v, x, y, oldX, oldY) -> {
             if (y > oldY && y + scroller.getHeight() * 2 >= scroller.getChildAt(0).getHeight()) {
                 viewModel.loadMore();
