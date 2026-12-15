@@ -83,6 +83,42 @@
     <string name="project_done">Done</string>
     <string name="project_meta">%1$d references · %2$d notes · Updated %3$s</string>
 
+    <!-- Project Detail -->
+    <string name="project_detail_title">Project</string>
+    <string name="project_tab_references">References</string>
+    <string name="project_tab_notes">Notes</string>
+    <string name="project_add_reference">Add Reference</string>
+    <string name="project_write_note">+ Write Note</string>
+    <string name="project_notes_label">Notes · %1$d</string>
+    <string name="project_progress">%1$d%% · %2$d of %3$d papers · %4$d notes this week</string>
+    <string name="project_progress_no_notes">%1$d%% · %2$d of %3$d papers</string>
+    <string name="project_meta_edited">Edited %1$s</string>
+    <string name="project_empty_references_title">No references yet</string>
+    <string name="project_empty_references_body">Save papers and books from Discover to build your reading list.</string>
+    <string name="project_empty_notes_title">No notes yet</string>
+    <string name="project_empty_notes_body">Capture ideas and quotes while you read.</string>
+    <string name="project_action_edit">Edit</string>
+    <string name="project_more_options">More options</string>
+    <string name="project_action_mark_done">Mark done</string>
+    <string name="project_action_reopen">Reopen</string>
+    <string name="project_action_export">Export bibliography</string>
+    <string name="project_action_delete">Delete</string>
+    <string name="project_delete_title">Delete this project?</string>
+    <string name="project_delete_body">“%1$s” and its notes will be removed. References stay in your library.</string>
+    <string name="project_note_delete_title">Delete this note?</string>
+    <string name="project_form_title_new">New project</string>
+    <string name="project_form_title_edit">Edit project</string>
+    <string name="project_form_title_label">Title</string>
+    <string name="project_form_subject">Subject</string>
+    <string name="project_form_description">Description</string>
+    <string name="project_form_description_hint">What is this project about?</string>
+    <string name="project_saved">Project saved</string>
+    <string name="error_field_required">This field is required</string>
+
+    <!-- Pilih project -->
+    <string name="picker_title">Add to project</string>
+    <string name="picker_new_project">New project…</string>
+
     <!-- Book Detail -->
     <string name="detail_about">About this book</string>
     <string name="detail_source">Source: Open Library</string>

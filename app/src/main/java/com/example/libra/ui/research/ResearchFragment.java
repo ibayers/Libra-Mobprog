@@ -1,5 +1,6 @@
 package com.example.libra.ui.research;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.format.DateUtils;
 import android.view.LayoutInflater;
@@ -52,6 +53,12 @@ public class ResearchFragment extends Fragment {
         seeAll.setText(R.string.action_see_all);
         seeAll.setVisibility(View.VISIBLE);
         seeAll.setOnClickListener(v -> new ActivitySheet().show(getParentFragmentManager(), "activity"));
+        root.findViewById(R.id.btn_new_project)
+                .setOnClickListener(v -> ProjectFormDialog.create(null).show(getParentFragmentManager(), "form"));
+        ctaFirstProject.setOnClickListener(v ->
+                ProjectFormDialog.create(null).show(getParentFragmentManager(), "form"));
+        getParentFragmentManager().setFragmentResultListener(ProjectFormDialog.RESULT_PROJECT,
+                getViewLifecycleOwner(), (key, bundle) -> viewModel.load());
 
         viewModel.getUi().observe(getViewLifecycleOwner(), this::render);
     }
@@ -118,5 +125,7 @@ public class ResearchFragment extends Fragment {
         ((TextView) view.findViewById(R.id.text_title)).setText(project.title);
         ((TextView) view.findViewById(R.id.text_meta))
                 .setText(getString(R.string.project_meta, project.refCount, project.noteCount, updated));
+        view.setOnClickListener(v -> startActivity(new Intent(requireContext(), ProjectDetailActivity.class)
+                .putExtra(ProjectDetailActivity.EXTRA_PROJECT_ID, project.id)));
     }
 }

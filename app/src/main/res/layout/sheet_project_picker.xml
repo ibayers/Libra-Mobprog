@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lembar pilih project: daftar checkbox project + "New project…". -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/libra_charcoal"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/space_sm"
+    android:paddingTop="@dimen/space_xl"
+    android:paddingEnd="@dimen/space_sm"
+    android:paddingBottom="@dimen/space_md">
+
+    <TextView
+        android:id="@+id/sheet_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/space_md"
+        android:paddingEnd="@dimen/space_md"
+        android:text="@string/picker_title"
+        android:textAppearance="@style/TextAppearance.Libra.Headline" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_sm"
+        android:maxHeight="420dp">
+
+        <LinearLayout
+            android:id="@+id/list_projects"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/space_sm"
+            android:paddingEnd="@dimen/space_sm" />
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_new_project"
+        style="@style/Widget.Libra.Button.Ghost"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_md"
+        android:layout_marginTop="@dimen/space_sm"
+        android:text="@string/picker_new_project" />
+</LinearLayout>

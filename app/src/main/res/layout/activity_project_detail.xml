@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Project Detail: header project, segmented References/Notes, daftar. Frame: 09-project-detail.png -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            style="@style/Widget.Libra.IconButton"
+            android:contentDescription="@string/action_back"
+            app:srcCompat="@drawable/ic_arrow_left" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/text_toolbar_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/project_detail_title"
+            android:textAppearance="@style/TextAppearance.Libra.H2" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/btn_more"
+            style="@style/Widget.Libra.IconButton"
+            android:contentDescription="@string/project_more_options"
+            app:srcCompat="@drawable/ic_ellipsis" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ScrollView
+            android:id="@+id/state_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/margin_screen"
+                android:paddingEnd="@dimen/margin_screen"
+                android:paddingBottom="@dimen/space_2xl">
+
+                <!-- Header project -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_tile"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/text_subject"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_circle"
+                            android:paddingStart="10dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="10dp"
+                            android:paddingBottom="4dp"
+                            android:textAllCaps="true"
+                            android:textAppearance="@style/TextAppearance.Libra.Caption"
+                            tools:text="Computer Science" />
+
+                        <TextView
+                            android:id="@+id/chip_status"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:paddingStart="10dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="10dp"
+                            android:paddingBottom="4dp"
+                            android:textAppearance="@style/TextAppearance.Libra.Label"
+                            tools:background="@drawable/bg_status_reading"
+                            tools:text="Active"
+                            tools:textColor="@color/libra_white" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/text_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:textAppearance="@style/TextAppearance.Libra.Headline"
+                        tools:text="Artificial Intelligence Research" />
+
+                    <TextView
+                        android:id="@+id/text_description"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textAppearance="@style/TextAppearance.Libra.BodySmall"
+                        android:textColor="@color/libra_ink_muted"
+                        tools:text="Survey of transformer architectures, alignment methods and evaluation benchmarks." />
+
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/project_progress"
+                        android:layout_width="match_parent"
+                        android:layout_height="4dp"
+                        android:layout_marginTop="18dp"
+                        android:max="100"
+                        app:indicatorColor="@color/libra_rose"
+                        app:trackColor="@color/libra_graphite"
+                        app:trackCornerRadius="2dp"
+                        app:trackThickness="4dp"
+                        tools:progress="62" />
+
+                    <TextView
+                        android:id="@+id/text_progress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textAppearance="@style/TextAppearance.Libra.Caption"
+                        tools:text="62% · 8 of 13 papers · 2 notes this week" />
+                </LinearLayout>
+
+                <include
+                    android:id="@+id/segmented"
+                    layout="@layout/view_segmented"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_lg" />
+
+                <!-- Aksi -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_add_reference"
+                        style="@style/Widget.Libra.Button.Ghost"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/project_add_reference"
+                        app:icon="@drawable/ic_plus" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_write_note"
+                        style="@style/Widget.Libra.Button.Compact.Accent"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_md"
+                        android:layout_weight="1"
+                        android:text="@string/project_write_note"
+                        app:icon="@drawable/ic_pen_line" />
+                </LinearLayout>
+
+                <!-- Tab References -->
+                <LinearLayout
+                    android:id="@+id/list_references"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:background="@drawable/bg_card"
+                    android:divider="@drawable/divider_line"
+                    android:orientation="vertical"
+                    android:showDividers="middle" />
+
+                <!-- Tab Notes -->
+                <LinearLayout
+                    android:id="@+id/block_notes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_notes_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_lg"
+                        android:textAllCaps="true"
+                        android:textAppearance="@style/TextAppearance.Libra.Caption"
+                        android:textColor="@color/libra_ink_muted"
+                        tools:text="Notes · 2" />
+
+                    <LinearLayout
+                        android:id="@+id/list_notes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:background="@drawable/bg_card"
+                        android:divider="@drawable/divider_line"
+                        android:orientation="vertical"
+                        android:showDividers="middle" />
+                </LinearLayout>
+
+                <!-- State kosong tab: inline di bawah daftar, supaya header dan segmented tetap terlihat. -->
+                <include
+                    android:id="@+id/state_empty"
+                    layout="@layout/view_empty_state"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        </ScrollView>
+
+        <include
+            android:id="@+id/state_loading"
+            layout="@layout/view_loading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+
+        <include
+            android:id="@+id/state_error"
+            layout="@layout/view_error_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+    </FrameLayout>
+</LinearLayout>
