@@ -92,6 +92,21 @@
     <string name="status_removed">Removed from your shelf</string>
     <string name="status_saved_as">Saved to %1$s</string>
 
+    <!-- My Books -->
+    <string name="my_books_title">My Books</string>
+    <string name="my_books_search_hint">Search within My Books…</string>
+    <string name="my_books_empty_title">Nothing here yet</string>
+    <string name="my_books_empty_body">Books you add to your shelf will appear here, ready to pick up where you left off.</string>
+    <string name="my_books_empty_cta">Add your first book</string>
+    <string name="filter_all">All</string>
+    <string name="shelf_progress">%1$d / %2$d pages</string>
+    <string name="shelf_added">Added %1$s</string>
+    <string name="shelf_finished">Finished %1$s</string>
+    <string name="sort_recently_added">Recently added</string>
+    <string name="sort_title">Title</string>
+    <string name="sort_author">Author</string>
+    <string name="sort_progress">Progress</string>
+
     <!-- Discover -->
     <string name="discover_view_catalog">View catalog →</string>
     <string name="discover_tab_books">Books</string>
