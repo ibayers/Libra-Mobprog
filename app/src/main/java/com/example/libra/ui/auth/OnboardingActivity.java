@@ -10,7 +10,6 @@ import androidx.viewpager2.widget.ViewPager2;
 
 import com.example.libra.R;
 import com.example.libra.ui.common.LibraActivity;
-import com.example.libra.ui.main.MainActivity;
 import com.google.android.material.button.MaterialButton;
 
 /** Onboarding 3 halaman (SDD §7, Frame: 02-onboarding-discover.png). */
@@ -68,7 +67,7 @@ public class OnboardingActivity extends LibraActivity {
     }
 
     private void proceed() {
-        startActivity(new Intent(this, MainActivity.class));
+        startActivity(new Intent(this, InterestsActivity.class));
         finish();
     }
 }

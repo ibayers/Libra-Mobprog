@@ -15,6 +15,10 @@
     <string name="onboarding_body_2">Group references, track your shelf, and keep notes alongside every project.</string>
     <string name="onboarding_title_3">Read With Purpose</string>
     <string name="onboarding_body_3">Log sessions, build a steady habit, and reflect on what you learn.</string>
+    <string name="interests_headline">What do you like to read?</string>
+    <string name="interests_body">Pick a few topics and we\'ll tailor your recommendations.</string>
+    <string name="interests_continue">Continue</string>
+    <string name="interests_error_empty">Pick at least one topic to continue</string>
 
     <!-- Navigasi -->
     <string name="nav_home">Home</string>
