@@ -119,6 +119,36 @@
     <string name="picker_title">Add to project</string>
     <string name="picker_new_project">New project…</string>
 
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_stat_books">Books\nRead</string>
+    <string name="profile_stat_projects">Research\nProjects</string>
+    <string name="profile_stat_notes">Notes\nWritten</string>
+    <string name="profile_row_notifications">Notification Preferences</string>
+    <string name="profile_row_reminders">Reading Reminders</string>
+    <string name="profile_row_theme">Theme</string>
+    <string name="profile_theme_value">Mindful Dark</string>
+    <string name="profile_row_privacy">Privacy Policy</string>
+    <string name="profile_row_about">About Libra</string>
+    <string name="profile_row_sign_out">Sign Out</string>
+    <string name="profile_theme_note">Mindful Dark is the only theme in Libra.</string>
+    <string name="profile_privacy_title">Privacy Policy</string>
+    <string name="profile_privacy_body">Libra stores your shelf, progress and research data in your own account. Nothing is shared with other users or third parties. Notification preferences stay on this device.</string>
+    <string name="profile_about_title">About Libra</string>
+    <string name="profile_about_body">Version %1$s.\n\nA personal app for mindful reading and research: track books, organize projects, and take notes.\n\nFonts: DM Sans and Lora (SIL Open Font License). Icons: Lucide (ISC License). Book data from Open Library; paper data from OpenAlex.</string>
+    <string name="profile_edit_title">Edit profile</string>
+    <string name="profile_form_name">Name</string>
+    <string name="profile_form_interests">Interests</string>
+    <string name="profile_sign_out_title">Sign out?</string>
+    <string name="profile_sign_out_body">Your data stays in your account.</string>
+    <string name="profile_saved">Profile saved</string>
+    <string name="profile_interests_count">%1$d of %2$d selected</string>
+    <string name="profile_action_edit">Edit profile</string>
+    <string name="profile_action_notifications">Notifications</string>
+    <string name="profile_notifications_placeholder">Notification preferences are configured in a later update.</string>
+    <string name="profile_reminders_placeholder">Reading reminders are configured in a later update.</string>
+    <string name="profile_signed_out_placeholder">Signed out</string>
+
     <!-- Notes Editor -->
     <string name="note_source_none">Add source</string>
     <string name="note_source_page">%1$s · p. %2$s</string>

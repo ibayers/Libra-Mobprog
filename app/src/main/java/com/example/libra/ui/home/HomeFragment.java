@@ -24,6 +24,7 @@ import com.example.libra.R;
 import com.example.libra.data.model.Book;
 import com.example.libra.data.model.Project;
 import com.example.libra.data.model.ShelfEntry;
+import com.example.libra.data.model.UserProfile;
 import com.example.libra.ui.common.Covers;
 import com.example.libra.ui.common.ListBinder;
 import com.example.libra.ui.common.UiState;
@@ -252,13 +253,7 @@ public class HomeFragment extends Fragment {
 
     /** "Alex Morgan" → "AM"; nama kosong → "?". */
     static String initials(String name) {
-        String trimmed = name == null ? "" : name.trim();
-        if (trimmed.isEmpty()) {
-            return "?";
-        }
-        int space = trimmed.indexOf(' ');
-        String first = trimmed.substring(0, 1);
-        return (space < 0 ? first : first + trimmed.substring(space + 1, space + 2)).toUpperCase(Locale.US);
+        return UserProfile.initials(name);
     }
 
     /** Carousel horizontal "For You". */
