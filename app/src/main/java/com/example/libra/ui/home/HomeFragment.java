@@ -28,8 +28,12 @@ import com.example.libra.data.model.UserProfile;
 import com.example.libra.ui.common.Covers;
 import com.example.libra.ui.common.ListBinder;
 import com.example.libra.ui.common.UiState;
+import com.example.libra.ui.discover.BookDetailActivity;
 import com.example.libra.ui.main.MainActivity;
 import com.example.libra.ui.mybooks.ReadingProgressActivity;
+import com.example.libra.ui.research.ActivitySheet;
+import com.example.libra.ui.research.ProjectDetailActivity;
+import com.example.libra.ui.research.ProjectFormDialog;
 import com.example.libra.util.StatusChip;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
@@ -95,12 +99,24 @@ public class HomeFragment extends Fragment {
         headerTitle(root, R.id.header_for_you, R.string.home_section_for_you);
         headerTitle(root, R.id.header_activity, R.string.home_section_activity);
         headerAction(root, R.id.header_continue, R.string.action_see_all, v -> openTab(MainActivity.TAB_MY_BOOKS));
-        headerAction(root, R.id.header_research, R.string.home_action_new, null);
+        View.OnClickListener openNewProject = v -> ProjectFormDialog.create(null)
+                .show(getParentFragmentManager(), "form");
+        headerAction(root, R.id.header_research, R.string.home_action_new, openNewProject);
+        ctaFirstProject.setOnClickListener(openNewProject);
+        getParentFragmentManager().setFragmentResultListener(ProjectFormDialog.RESULT_PROJECT,
+                getViewLifecycleOwner(), (key, bundle) -> {
+                    viewModel.load();
+                    if (getView() != null) {
+                        Snackbar.make(getView(), R.string.project_saved, Snackbar.LENGTH_SHORT).show();
+                    }
+                });
         headerAction(root, R.id.header_for_you, R.string.home_action_hide, v -> viewModel.hideForYou());
         View refresh = root.findViewById(R.id.header_for_you).findViewById(R.id.section_action_icon);
         refresh.setVisibility(View.VISIBLE);
         refresh.setOnClickListener(v -> viewModel.refreshForYou());
 
+        root.findViewById(R.id.btn_notifications)
+                .setOnClickListener(v -> new ActivitySheet().show(getParentFragmentManager(), "activity"));
         textAvatar = root.findViewById(R.id.btn_avatar);
         textAvatar.setOnClickListener(v -> openTab(MainActivity.TAB_PROFILE));
         hero.findViewById(R.id.hero_continue).setOnClickListener(v -> {
@@ -210,6 +226,8 @@ public class HomeFragment extends Fragment {
         ((TextView) view.findViewById(R.id.text_title)).setText(project.title);
         ((TextView) view.findViewById(R.id.text_meta))
                 .setText(getString(R.string.project_meta, project.refCount, project.noteCount, updated));
+        view.setOnClickListener(v -> startActivity(new Intent(requireContext(), ProjectDetailActivity.class)
+                .putExtra(ProjectDetailActivity.EXTRA_PROJECT_ID, project.id)));
     }
 
     private void renderForYou(HomeViewModel.HomeUi ui) {
@@ -280,6 +298,9 @@ public class HomeFragment extends Fragment {
             Covers.text((ViewGroup) view.findViewById(R.id.cover), book.title, book.authorText());
             ((TextView) view.findViewById(R.id.text_title)).setText(book.title);
             ((TextView) view.findViewById(R.id.text_meta)).setText(book.authorText());
+            view.setOnClickListener(v -> v.getContext().startActivity(
+                    new Intent(v.getContext(), BookDetailActivity.class)
+                            .putExtra(BookDetailActivity.EXTRA_BOOK, book)));
         }
 
         @Override
