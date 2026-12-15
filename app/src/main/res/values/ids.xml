@@ -5,4 +5,10 @@
     <item name="state_loading" type="id" />
     <item name="state_empty" type="id" />
     <item name="state_error" type="id" />
+
+    <!-- Pilihan durasi sesi Reading Progress (chip dibuat dari kode). -->
+    <item name="duration_15" type="id" />
+    <item name="duration_30" type="id" />
+    <item name="duration_45" type="id" />
+    <item name="duration_60" type="id" />
 </resources>

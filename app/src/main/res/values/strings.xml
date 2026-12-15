@@ -107,6 +107,26 @@
     <string name="sort_author">Author</string>
     <string name="sort_progress">Progress</string>
 
+    <!-- Reading Progress -->
+    <string name="progress_title">Reading Progress</string>
+    <string name="progress_pages_with_author">%1$s · %2$d pages</string>
+    <string name="progress_percent_completed">%1$s completed</string>
+    <string name="progress_current_page">Current Page</string>
+    <string name="progress_total_pages">Total Pages</string>
+    <string name="progress_session_label">Session length</string>
+    <string name="duration_15m">15m</string>
+    <string name="duration_30m">30m</string>
+    <string name="duration_45m">45m</string>
+    <string name="duration_60m">60m</string>
+    <string name="progress_reflection_label">Reflection (optional)</string>
+    <string name="progress_reflection_hint">One takeaway from today\'s session…</string>
+    <string name="progress_save">Save Progress</string>
+    <string name="progress_saved">Progress saved</string>
+    <string name="progress_pages">%1$d / %2$d</string>
+    <string name="progress_pages_left">%1$s · %2$d pages left</string>
+    <string name="progress_error_total">Enter a total of at least 1 page</string>
+    <string name="progress_error_current">Can\'t be above the total</string>
+
     <!-- Discover -->
     <string name="discover_view_catalog">View catalog →</string>
     <string name="discover_tab_books">Books</string>

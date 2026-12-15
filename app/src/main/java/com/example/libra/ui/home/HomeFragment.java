@@ -1,5 +1,7 @@
 package com.example.libra.ui.home;
 
+import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.format.DateUtils;
 import android.view.LayoutInflater;
@@ -10,6 +12,8 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -24,9 +28,11 @@ import com.example.libra.ui.common.Covers;
 import com.example.libra.ui.common.ListBinder;
 import com.example.libra.ui.common.UiState;
 import com.example.libra.ui.main.MainActivity;
+import com.example.libra.ui.mybooks.ReadingProgressActivity;
 import com.example.libra.util.StatusChip;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.List;
 import java.util.Locale;
@@ -36,6 +42,12 @@ public class HomeFragment extends Fragment {
     private HomeViewModel viewModel;
     private UiState uiState;
     private final ForYouAdapter forYouAdapter = new ForYouAdapter();
+    private final ActivityResultLauncher<Intent> progressLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == Activity.RESULT_OK && getView() != null) {
+                    Snackbar.make(getView(), R.string.progress_saved, Snackbar.LENGTH_SHORT).show();
+                }
+            });
 
     private View hero;
     private View heroEmpty;
@@ -90,6 +102,14 @@ public class HomeFragment extends Fragment {
 
         textAvatar = root.findViewById(R.id.btn_avatar);
         textAvatar.setOnClickListener(v -> openTab(MainActivity.TAB_PROFILE));
+        hero.findViewById(R.id.hero_continue).setOnClickListener(v -> {
+            ShelfEntry entry = viewModel.getUi().getValue() == null ? null
+                    : viewModel.getUi().getValue().readingEntry;
+            if (entry != null) {
+                progressLauncher.launch(new Intent(requireContext(), ReadingProgressActivity.class)
+                        .putExtra(ReadingProgressActivity.EXTRA_ENTRY, entry));
+            }
+        });
         ctaShowForYou.setOnClickListener(v -> viewModel.showForYou());
         ((MaterialButton) heroEmpty.findViewById(R.id.state_empty_cta))
                 .setOnClickListener(v -> openTab(MainActivity.TAB_DISCOVER));
