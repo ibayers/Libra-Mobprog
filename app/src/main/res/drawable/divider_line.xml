@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Garis pemisah 1 dp untuk LinearLayout (showDividers); insets mengikuti padding baris. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="14dp"
+    android:insetRight="14dp">
+
+    <shape android:shape="rectangle">
+
+        <solid android:color="@color/libra_line" />
+
+        <size android:height="1dp" />
+    </shape>
+</inset>

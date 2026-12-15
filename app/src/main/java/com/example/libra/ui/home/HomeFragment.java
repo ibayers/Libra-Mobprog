@@ -189,7 +189,13 @@ public class HomeFragment extends Fragment {
             return;
         }
         int gap = Math.round(12 * getResources().getDisplayMetrics().density);
-        ListBinder.bind((LinearLayout) listProjects, projects, R.layout.item_project, gap, this::bindProject);
+        LinearLayout list = (LinearLayout) listProjects;
+        ListBinder.bind(list, projects, R.layout.item_project, gap, this::bindProject);
+        // Garis aksen rose dan wine bergantian.
+        for (int i = 0; i < list.getChildCount(); i++) {
+            list.getChildAt(i).findViewById(R.id.accent_bar).setBackgroundResource(
+                    i % 2 == 0 ? R.drawable.bg_accent_bar_rose : R.drawable.bg_accent_bar_wine);
+        }
     }
 
     private void bindProject(View view, Project project) {
@@ -203,9 +209,6 @@ public class HomeFragment extends Fragment {
         ((TextView) view.findViewById(R.id.text_title)).setText(project.title);
         ((TextView) view.findViewById(R.id.text_meta))
                 .setText(getString(R.string.project_meta, project.refCount, project.noteCount, updated));
-        view.findViewById(R.id.accent_bar).setBackgroundResource(
-                Math.abs(project.id.hashCode()) % 2 == 0
-                        ? R.drawable.bg_accent_bar_rose : R.drawable.bg_accent_bar_wine);
     }
 
     private void renderForYou(HomeViewModel.HomeUi ui) {

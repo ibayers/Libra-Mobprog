@@ -64,6 +64,21 @@
     <string name="home_stat_minutes">%1$dm</string>
 
     <!-- Project -->
+    <string name="research_title">Research</string>
+    <string name="research_new_project">New Project</string>
+    <string name="research_activity_title">Recent Activity</string>
+    <plurals name="research_count_projects">
+        <item quantity="one">%1$d project</item>
+        <item quantity="other">%1$d projects</item>
+    </plurals>
+    <plurals name="research_count_references">
+        <item quantity="one">%1$d reference</item>
+        <item quantity="other">%1$d references</item>
+    </plurals>
+    <plurals name="research_count_notes">
+        <item quantity="one">%1$d note</item>
+        <item quantity="other">%1$d notes</item>
+    </plurals>
     <string name="project_active">Active</string>
     <string name="project_done">Done</string>
     <string name="project_meta">%1$d references · %2$d notes · Updated %3$s</string>

@@ -1,8 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sementara: baru judul layar. -->
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Research Workspace: daftar project dan aktivitas terbaru. Frame: 09-research-workspace.png -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:text="@string/nav_research"
-    android:textAppearance="@style/TextAppearance.Libra.H1" />
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/margin_screen"
+        android:paddingTop="@dimen/space_sm"
+        android:paddingEnd="@dimen/margin_screen">
+
+        <TextView
+            android:id="@+id/text_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/research_title"
+            android:textAppearance="@style/TextAppearance.Libra.H1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_new_project"
+            style="@style/Widget.Libra.Button.Compact"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/research_new_project"
+            app:icon="@drawable/ic_plus" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ScrollView
+            android:id="@+id/state_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/margin_screen"
+                android:paddingTop="@dimen/space_sm"
+                android:paddingEnd="@dimen/margin_screen"
+                android:paddingBottom="@dimen/space_2xl">
+
+                <TextView
+                    android:id="@+id/text_summary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Libra.Caption"
+                    tools:text="3 projects · 19 references · 15 notes" />
+
+                <LinearLayout
+                    android:id="@+id/list_projects"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/cta_first_project"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_gravity="center_horizontal"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center"
+                    android:paddingStart="@dimen/space_lg"
+                    android:paddingEnd="@dimen/space_lg"
+                    android:text="@string/home_cta_first_project"
+                    android:textAppearance="@style/TextAppearance.Libra.Label"
+                    android:textColor="@color/libra_white"
+                    android:visibility="gone" />
+
+                <include
+                    android:id="@+id/header_activity"
+                    layout="@layout/view_section_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_2xl" />
+
+                <LinearLayout
+                    android:id="@+id/list_activity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:background="@drawable/bg_card"
+                    android:divider="@drawable/divider_line"
+                    android:orientation="vertical"
+                    android:showDividers="middle" />
+            </LinearLayout>
+        </ScrollView>
+
+        <include
+            android:id="@+id/state_loading"
+            layout="@layout/view_loading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+
+        <include
+            android:id="@+id/state_error"
+            layout="@layout/view_error_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+    </FrameLayout>
+</LinearLayout>
