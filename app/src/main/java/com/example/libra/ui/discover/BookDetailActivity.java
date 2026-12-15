@@ -79,9 +79,13 @@ public class BookDetailActivity extends LibraActivity {
         description.setText(text);
         TextView readMore = findViewById(R.id.btn_read_more);
         readMore.setText(R.string.detail_read_more);
-        // Jumlah baris baru diketahui setelah tata letak.
-        description.post(() -> readMore.setVisibility(has && description.getLineCount() > DESCRIPTION_LINES
-                ? View.VISIBLE : View.GONE));
+        // Baris keempat hanya diberi elipsis bila teks melebihi empat baris; jumlah baris baru diketahui
+        // setelah tata letak.
+        description.post(() -> {
+            boolean overflow = description.getLayout() != null
+                    && description.getLayout().getEllipsisCount(DESCRIPTION_LINES - 1) > 0;
+            readMore.setVisibility(overflow ? View.VISIBLE : View.GONE);
+        });
     }
 
     private void openStatusSheet() {

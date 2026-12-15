@@ -7,6 +7,7 @@ import java.util.Map;
 import retrofit2.Call;
 import retrofit2.http.GET;
 import retrofit2.http.Path;
+import retrofit2.http.Query;
 import retrofit2.http.QueryMap;
 
 public interface OpenLibraryApi {
@@ -19,5 +20,5 @@ public interface OpenLibraryApi {
 
     /** GET works/OL17618370W/editions.json — deskripsi sering hanya tersimpan di edisi. */
     @GET("works/{id}/editions.json")
-    Call<OlEditions> editions(@Path("id") String id);
+    Call<OlEditions> editions(@Path("id") String id, @Query("limit") int limit);
 }

@@ -2,6 +2,7 @@ package com.example.libra.logic;
 
 import com.example.libra.data.Keys;
 import com.example.libra.data.api.dto.OlDoc;
+import com.example.libra.data.api.dto.OlLanguage;
 import com.example.libra.data.api.dto.OlWork;
 import com.example.libra.data.model.Book;
 import java.util.ArrayList;
@@ -69,17 +70,32 @@ public final class BookMapper {
         return "";
     }
 
-    /** Deskripsi pertama yang tersedia dari daftar edisi; "" bila tidak ada. */
+    /**
+     * Deskripsi dari edisi berbahasa Inggris bila ada — antarmuka aplikasi berbahasa Inggris —
+     * lalu dari edisi mana pun; "" bila tidak ada.
+     */
     public static String firstEditionDescription(List<OlWork> editions) {
+        String any = "";
         if (editions != null) {
             for (OlWork edition : editions) {
-                if (edition != null) {
-                    String text = descriptionText(edition.description);
-                    if (!text.isEmpty()) return text;
+                String text = edition == null ? "" : descriptionText(edition.description);
+                if (text.isEmpty()) {
+                    continue;
                 }
+                if (isEnglish(edition)) return text;
+                if (any.isEmpty()) any = text;
             }
         }
-        return "";
+        return any;
+    }
+
+    private static boolean isEnglish(OlWork edition) {
+        if (edition.languages != null) {
+            for (OlLanguage language : edition.languages) {
+                if (language != null && "/languages/eng".equals(language.key)) return true;
+            }
+        }
+        return false;
     }
 
     private static String firstIsbn13(List<String> isbns) {

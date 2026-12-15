@@ -145,12 +145,19 @@
                 android:textAppearance="@style/TextAppearance.Libra.Caption"
                 tools:text="2008 · Prentice Hall · ISBN 978-0132350884" />
 
-            <LinearLayout
-                android:id="@+id/chip_group_categories"
+            <!-- Kategori bisa lebih panjang dari lebar layar, jadi barisnya bisa digulir ke samping. -->
+            <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:orientation="horizontal" />
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/chip_group_categories"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
 
             <TextView
                 android:id="@+id/text_section_about"

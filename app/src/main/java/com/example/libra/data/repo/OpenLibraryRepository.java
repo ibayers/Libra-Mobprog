@@ -47,7 +47,7 @@ public class OpenLibraryRepository {
                     callback.onResult(text, null);
                     return;
                 }
-                Http.call(Apis.openLibrary().editions(id), new Callback<OlEditions>() {
+                Http.call(Apis.openLibrary().editions(id, 25), new Callback<OlEditions>() {
                     @Override public void onResult(OlEditions list, Exception error) {
                         callback.onResult(error != null ? "" : BookMapper.firstEditionDescription(list.entries), null);
                     }

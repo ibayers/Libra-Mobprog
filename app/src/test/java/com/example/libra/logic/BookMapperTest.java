@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import com.example.libra.data.api.dto.OlDoc;
+import com.example.libra.data.api.dto.OlLanguage;
 import com.example.libra.data.api.dto.OlWork;
 import com.example.libra.data.model.Book;
 import java.util.ArrayList;
@@ -86,6 +87,23 @@ public class BookMapperTest {
 
         assertEquals("From the back cover.", BookMapper.firstEditionDescription(Arrays.asList(null, missing, plain)));
         assertEquals("", BookMapper.firstEditionDescription(null));
+    }
+
+    @Test public void editionDescriptionPrefersEnglish() {
+        OlWork french = edition("/languages/fre", "Texte français");
+        OlWork english = edition("/languages/eng", "English text");
+
+        assertEquals("English text", BookMapper.firstEditionDescription(Arrays.asList(french, english)));
+        assertEquals("Texte français", BookMapper.firstEditionDescription(Arrays.asList(french)));
+    }
+
+    private static OlWork edition(String language, String description) {
+        OlLanguage lang = new OlLanguage();
+        lang.key = language;
+        OlWork edition = new OlWork();
+        edition.description = description;
+        edition.languages = Arrays.asList(lang);
+        return edition;
     }
 
     private static OlDoc doc(String key, String title) {
