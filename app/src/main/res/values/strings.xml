@@ -2,6 +2,11 @@
 <resources>
     <string name="app_name">Libra</string>
 
+    <!-- Welcome & Onboarding -->
+    <string name="splash_tagline">An app for mindful reading &amp; research</string>
+    <string name="splash_caption">Read, track, organize.</string>
+    <string name="splash_start">Start reading</string>
+
     <!-- Navigasi -->
     <string name="nav_home">Home</string>
     <string name="nav_discover">Discover</string>
